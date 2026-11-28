@@ -209,7 +209,7 @@ export const site = {
 /**
  * Lead forms. FORMS_LIVE = false keeps every form in preview mode (shows a notice,
  * sends nothing). Set LEAD_WEBHOOK to the client's GHL inbound webhook URL and flip
- * FORMS_LIVE to true to go live. TODO: client to confirm where leads should go.
+ * FORMS_LIVE to true to go live. Live since 2026-11-28 (GHL inbound webhook).
  */
-export const FORMS_LIVE = false;
-export const LEAD_WEBHOOK = '';
+export const FORMS_LIVE = true;
+export const LEAD_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/iPx4cjPAZB2Z4SBqET1X/webhook-trigger/FdYOvskzbuB6u4jFJjjH';
