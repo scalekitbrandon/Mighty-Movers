@@ -1,0 +1,65 @@
+{
+  "name": "Conroe",
+  "county": "Montgomery",
+  "region": "north",
+  "lat": 30.31,
+  "lon": -95.46,
+  "seoTitle": "Conroe, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Conroe movers for downtown, new I-45 communities and Lake Conroe homes. Licensed, bonded & insured, with your plan and quote in writing first.",
+  "h1": "Movers in Conroe, TX",
+  "intro": [
+    "Conroe is the Montgomery County seat and one of the fastest-growing cities north of Houston, stretching from its historic downtown to new communities along I-45 and the shores of Lake Conroe.",
+    "Conroe moves range from new-build family homes to lakefront and weekend properties, and each one gets its own plan."
+  ],
+  "local": {
+    "title": "What to know about moving in Conroe",
+    "paragraphs": [
+      "Lake Conroe homes often have long driveways, steep or sloped lots, and boathouses or docks. We ask about access and anything by the water during the quote, since that changes the truck size and the time needed.",
+      "New communities along I-45 and Loop 336 are growing quickly, and new-build homes often come with HOA or builder move-in rules. Check yours before moving day.",
+      "Conroe is about an hour from central Houston without traffic, and I-45 can be slow at peak times. Moves between Houston and Conroe are planned around the drive, so loading and unloading both fit into the day."
+    ]
+  },
+  "areas": {
+    "label": "Conroe-area communities we serve",
+    "list": [
+      "Downtown Conroe",
+      "Lake Conroe",
+      "Grand Central Park",
+      "April Sound",
+      "Walden on Lake Conroe",
+      "Woodforest",
+      "Montgomery",
+      "Willis",
+      "Loop 336 area",
+      "I-45 corridor"
+    ]
+  },
+  "gettingThere": "Conroe is about 45 miles north of our office by I-45. The Woodlands, Willis, and Montgomery are close by, and the Grand Parkway connects Conroe to the northwest side.",
+  "popularServices": [
+    "residential-moving",
+    "long-distance-moving",
+    "storage",
+    "loading-unloading"
+  ],
+  "faqs": [
+    {
+      "question": "Do you move Lake Conroe homes?",
+      "answer": "Yes. Tell us about the driveway, the slope of the lot, and any dock or boathouse items, and we will plan for them. Boats themselves need a dedicated boat hauler."
+    },
+    {
+      "question": "Is Conroe too far for a local move?",
+      "answer": "No. Conroe is well within our service area. Moves between Houston and Conroe are planned around the I-45 drive."
+    },
+    {
+      "question": "Do you move to Willis and Montgomery too?",
+      "answer": "Yes. We serve Willis, Montgomery, and the communities around Lake Conroe."
+    }
+  ],
+  "nearby": [
+    "the-woodlands",
+    "spring",
+    "tomball",
+    "kingwood"
+  ],
+  "slug": "conroe"
+}

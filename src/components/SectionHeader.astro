@@ -1,0 +1,59 @@
+---
+/** Hairline rule with brand bar + eyebrow + H2 (+ optional intro and right-aligned link). */
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  link?: { label: string; href: string };
+  id?: string;
+  /** Skip the top rule (when the header sits inside a column). */
+  bare?: boolean;
+  as?: 'h2' | 'h3';
+}
+
+const { eyebrow, title, intro, link, id, bare = false, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class:list={['sh', { bare }]}>
+  <div class="sh-main">
+    <p class="eyebrow-label">{eyebrow}</p>
+    <Tag class="h2" id={id}>{title}</Tag>
+    {intro && <p class="lead sh-intro">{intro}</p>}
+  </div>
+  {link && (
+    <a class="text-link sh-link" href={link.href}>{link.label} <Icon name="chevronRight" size={14} /></a>
+  )}
+</div>
+
+<style>
+  .sh {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  :global(.section-dark) .sh { border-top-color: var(--color-ink-border); }
+  .sh::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 56px;
+    height: 3px;
+    background: var(--color-primary);
+  }
+  .sh.bare { border-top: 0; padding-top: 0; }
+  .sh.bare::before { display: none; }
+  .sh-main { max-width: 700px; }
+  .sh-intro { margin: 16px 0 0; }
+  .sh-link { flex-shrink: 0; padding-bottom: 6px; }
+  @media (max-width: 700px) {
+    .sh { flex-direction: column; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-5); }
+  }
+</style>

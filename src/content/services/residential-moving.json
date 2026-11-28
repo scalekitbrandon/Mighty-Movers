@@ -1,0 +1,111 @@
+{
+  "title": "Residential Moving",
+  "slug": "residential-moving",
+  "order": 1,
+  "short": "Houses, apartments, and townhomes across Greater Houston — planned room by room before moving day.",
+  "summary": "Homes, apartments, and townhomes across Houston and the suburbs. We assess what's moving, plan the load, and keep you updated from first box to last piece placed.",
+  "icon": "home",
+  "featured": true,
+  "seoTitle": "Residential Movers in Houston, TX | Mighty Movers",
+  "seoDescription": "Houston residential movers for houses, apartments & townhomes. Licensed, bonded & insured, with a written plan and quote before moving day.",
+  "h1": "Residential Movers in Houston, TX",
+  "intro": "Moving a house, apartment, or townhome across Houston takes more than a truck and a few strong backs. We assess what is moving, plan the load and the timing, and keep you updated from the first box to the last piece placed in your new home.",
+  "includes": [
+    "Walkthrough or video quote so the plan matches what is actually moving",
+    "Furniture protected and wrapped for the trip",
+    "Disassembly and reassembly of beds and large furniture",
+    "Loading in a planned order, so rooms come back together faster",
+    "Placement of furniture and boxes in the right rooms",
+    "Optional packing, unpacking, and short-term storage"
+  ],
+  "goodFor": [
+    "Houses, apartments, condos, and townhomes",
+    "Moves across town or out to the suburbs",
+    "Families who want one crew and one plan",
+    "Anyone who wants the price in writing first"
+  ],
+  "faqs": [
+    {
+      "question": "How long does a local Houston move take?",
+      "answer": "Most local moves take a single day. The exact time depends on the size of the home, the distance, and access at both ends, like stairs, elevators, and parking. Your written plan includes the timing before moving day."
+    },
+    {
+      "question": "Do you move apartments with elevators or stairs?",
+      "answer": "Yes. Tell us about stairs, elevators, and loading-dock rules when you request your quote, so the crew and timing are planned around them. Many Houston apartment buildings require an elevator reservation, so book that early."
+    },
+    {
+      "question": "Do you move high-rise condos and apartments?",
+      "answer": "Yes. Share your building name when you request a quote. Many Houston high-rises require an elevator reservation and a certificate of insurance, and we plan the move around those rules."
+    },
+    {
+      "question": "Will you take apart and reassemble furniture?",
+      "answer": "Yes. Beds, tables, and other large pieces are taken apart as needed and put back together at your new home. Hardware is bagged and kept with each piece."
+    },
+    {
+      "question": "Can I move just a few rooms or large items?",
+      "answer": "Yes. Small moves are planned the same way as full ones. Tell us what is moving, and we will size the crew and truck to the job."
+    }
+  ],
+  "reviews": [
+    "Alfredo & Kristina Ramirez",
+    "Dionne Kiser"
+  ],
+  "local": {
+    "eyebrow": "Moving in Houston",
+    "title": "What makes a Houston home move different",
+    "paragraphs": [
+      "Houston homes come in every shape: bungalows in the Heights and Oak Forest, townhomes inside the Loop, high-rise condos in Uptown and Downtown, and two-story houses in master-planned communities like Cinco Ranch, Bridgeland, and The Woodlands. Each one moves differently, so the plan starts with what your home actually looks like — not a one-size estimate.",
+      "Apartments and high-rises usually need an elevator or loading-dock reservation, and many buildings ask for a certificate of insurance before movers can work. Tell us the building name when you request your quote and we will plan around its rules, so the crew is not waiting in a parking garage on moving day.",
+      "Master-planned communities and HOAs often have rules about where trucks can park and for how long. Narrow streets in older neighborhoods can mean a longer carry from the truck to the door. We ask about both up front, because they change how long the move takes.",
+      "Then there is the weather. From June through September, afternoon highs sit in the 90s and summer storms roll in fast. Early start times keep the crew and your belongings out of the worst heat, and we keep furniture wrapped between the door and the truck when the sky opens up."
+    ]
+  },
+  "pricing": {
+    "intro": "There is no flat price for a home move, because no two homes are the same. These are the things that move your quote up or down — and why we put it in writing before moving day.",
+    "factors": [
+      {
+        "title": "Size of the home",
+        "text": "The number of rooms and how full they are sets the crew size and truck. A video walkthrough shows us both."
+      },
+      {
+        "title": "Access at both ends",
+        "text": "Stairs, elevators, long carries, and parking all add time. A ground-floor house with a driveway moves faster than a fourth-floor walk-up."
+      },
+      {
+        "title": "Distance across town",
+        "text": "A move from Spring Branch to Cypress takes less drive time than Kingwood to Sugar Land, especially at rush hour on I-10, I-45, or US-290."
+      },
+      {
+        "title": "Packing and extras",
+        "text": "Full or partial packing, furniture disassembly, and storage between homes are priced into the same written quote."
+      },
+      {
+        "title": "Your date",
+        "text": "Weekends, the last days of the month, and summer fill first. A flexible date can mean more options."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Arrival and walkthrough",
+      "text": "The crew arrives with your plan, walks the home with you, and confirms what is moving and anything fragile or high-value."
+    },
+    {
+      "title": "Protect and prep",
+      "text": "Floors and doorways are protected, furniture is wrapped, and beds and large pieces are taken apart as needed."
+    },
+    {
+      "title": "Load in order",
+      "text": "The truck is loaded in a planned order so heavy pieces ride safely and rooms come off together at the new home."
+    },
+    {
+      "title": "Deliver and place",
+      "text": "At your new home, furniture and boxes go into the right rooms, and beds and tables are put back together."
+    },
+    {
+      "title": "Final check",
+      "text": "We walk through with you before we leave, so you know everything arrived and is where you want it."
+    }
+  ],
+  "image": "/images/services/residential-moving.webp"
+}

@@ -1,0 +1,110 @@
+{
+  "title": "Private Estate Moving",
+  "slug": "private-estate-moving",
+  "order": 4,
+  "short": "Discreet, careful moves for larger homes and high-value furnishings.",
+  "summary": "Larger homes, fine furnishings, and collections that need extra care. Discreet crews and a documented inventory so nothing is left to memory.",
+  "icon": "crown",
+  "featured": false,
+  "seoTitle": "Private Estate Movers in Houston | Mighty Movers",
+  "seoDescription": "Discreet Houston estate movers for larger homes, fine furnishings & collections. Documented inventory and careful handling from a licensed crew.",
+  "h1": "Private Estate Movers in Houston",
+  "intro": "Larger homes, fine furnishings, artwork, and collections deserve more than a standard move. Our private estate moves are planned around the pieces that matter most, with discreet crews and a documented inventory, so nothing is left to memory.",
+  "includes": [
+    "Detailed walkthrough of high-value and fragile items",
+    "Documented inventory and condition notes",
+    "Extra protection for fine furniture, art, and antiques",
+    "Discreet, professional crews",
+    "Room-by-room placement at the new home",
+    "Coordination with your schedule, staff, or designer"
+  ],
+  "goodFor": [
+    "Larger homes in areas like the Memorial Villages, River Oaks, and West University",
+    "Art, antiques, and collections",
+    "Clients who value privacy and discretion",
+    "Downsizing or estate transitions"
+  ],
+  "faqs": [
+    {
+      "question": "How do you handle valuable or irreplaceable items?",
+      "answer": "We identify high-value items during the walkthrough, document their condition, and give them extra protection and handling. Keep jewelry and small valuables with you personally on moving day."
+    },
+    {
+      "question": "Can you coordinate with a designer or house manager?",
+      "answer": "Yes. Let us know who should be involved, and we will plan the timing and placement with them."
+    },
+    {
+      "question": "Do you move artwork and antiques?",
+      "answer": "Yes. We identify art and antiques during the walkthrough, document their condition, and give them extra protection. Tell us about any piece that needs special attention."
+    },
+    {
+      "question": "Can you move some items to storage and some to the new home?",
+      "answer": "Yes. Estate moves often split between a new home, storage, and family members. We plan it from one inventory."
+    },
+    {
+      "question": "Can you work around household staff or a security schedule?",
+      "answer": "Yes. Let us know who to coordinate with and any security or access rules, and we will plan the timing around them."
+    }
+  ],
+  "reviews": [
+    "Kodene",
+    "Dionne Kiser"
+  ],
+  "local": {
+    "eyebrow": "Estate moves in Houston",
+    "title": "Larger homes and fine furnishings across Houston",
+    "paragraphs": [
+      "Estate moves in Houston often start in neighborhoods like River Oaks, the Memorial Villages, Tanglewood, West University Place, Southampton, and the larger homes of The Woodlands and Sugar Land. These homes tend to have more rooms, more furniture that does not come apart easily, and more pieces that cannot be replaced.",
+      "Many have gated entries, long driveways, security check-ins, or household staff to coordinate with. We plan the arrival, the truck placement, and the timing with you or your house manager ahead of time, so the move is quiet and on schedule.",
+      "Fine furniture, artwork, antiques, and collections each need their own handling plan. We identify those pieces during the walkthrough, note their condition, and give them extra protection — then place them where they belong at the new home.",
+      "Estate moves are also often part of a bigger change: downsizing, settling an estate, or splitting a household between homes and storage. We can move some items, store others, and deliver the rest later, all from one inventory."
+    ]
+  },
+  "pricing": {
+    "intro": "Estate moves are quoted from a detailed walkthrough. The factors that matter most:",
+    "factors": [
+      {
+        "title": "Size of the home",
+        "text": "More rooms and more furniture mean a larger crew and more time."
+      },
+      {
+        "title": "High-value and fragile items",
+        "text": "Art, antiques, and collections need extra protection and handling time."
+      },
+      {
+        "title": "Access and coordination",
+        "text": "Gated entries, long carries, and staff or designer coordination are planned into the schedule."
+      },
+      {
+        "title": "Packing",
+        "text": "Many estate clients add full packing so every item is wrapped and documented."
+      },
+      {
+        "title": "Storage and splits",
+        "text": "Moving to more than one home, or into storage, is priced into one written quote."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Walkthrough and inventory",
+      "text": "We confirm the inventory and condition of high-value items with you before anything moves."
+    },
+    {
+      "title": "Protect",
+      "text": "Floors, doorways, and banisters are protected, and fine pieces are wrapped individually."
+    },
+    {
+      "title": "Discreet, careful loading",
+      "text": "Pieces are loaded by priority, with fragile items secured on their own."
+    },
+    {
+      "title": "Placement",
+      "text": "Furniture, art, and collections are placed room by room according to your plan or designer."
+    },
+    {
+      "title": "Final review",
+      "text": "We review the inventory and condition notes with you before we leave."
+    }
+  ]
+}

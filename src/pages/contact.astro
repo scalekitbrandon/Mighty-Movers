@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { business, site } from '../data/business';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact/' }];
+const a = business.address!;
+---
+
+<SiteLayout
+  title="Contact Mighty Movers | Houston Moving Company"
+  description="Call (346) 422-8091 or request a free quote. Mighty Movers Logistics, 10303 Northwest Fwy Ste 536, Houston, TX 77092."
+  schema={{ kind: 'contact', breadcrumbs: crumbs }}
+>
+  <PageHero crumbs={crumbs} eyebrow="Contact" title="Contact Mighty Movers Logistics" intro="Call, email, or send your move details below. We'll get back to you with a plan and a quote." noCtas />
+
+  <section class="section">
+    <div class="container split">
+      <div class="info">
+        <ul role="list">
+          <li><span class="ico"><Icon name="phone" size={20} /></span><span><strong>Phone</strong><a href={site.phone.href}>{site.phone.label}</a></span></li>
+          <li><span class="ico"><Icon name="mail" size={20} /></span><span><strong>Email</strong><a href={`mailto:${business.email}`}>{business.email}</a></span></li>
+          <li><span class="ico"><Icon name="pin" size={20} /></span><span><strong>Office</strong><a href={site.googleHref} target="_blank" rel="noopener">{a.streetAddress}<br />{a.addressLocality}, {a.addressRegion} {a.postalCode}</a></span></li>
+        </ul>
+        <a class="map" href={site.googleHref} target="_blank" rel="noopener"><Icon name="pin" size={16} /> Open in Google Maps</a>
+        <p class="creds">USDOT #{site.credentials.usdot} · MC #{site.credentials.mc} · MBE Certified · Licensed, bonded &amp; insured</p>
+      </div>
+      <div class="card">
+        <h2 class="h">Request a free quote</h2>
+        <QuoteForm id="contact-quote" />
+      </div>
+    </div>
+    <div class="container">
+      <MapEmbed ratio="21 / 9" class="contact-map" />
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-7); align-items: start; }
+  .info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .info li { display: flex; gap: 16px; }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; background: var(--mm-navy); color: #fff; }
+  .info li > span:last-child { display: flex; flex-direction: column; gap: 4px; }
+  .info strong { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .info a { font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--color-heading); text-decoration: none; }
+  .info a:hover { color: var(--color-primary-strong); }
+  .map { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-weight: 700; color: var(--color-primary-strong) !important; font-size: 0.9375rem !important; }
+  .creds { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-fg-muted); }
+  .card { padding: 40px 36px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .h { font-size: 1.5rem; color: var(--color-heading); margin-bottom: 24px; }
+  .container :global(.contact-map) { margin-top: var(--space-7); }
+  @media (max-width: 700px) { .container :global(.contact-map) { aspect-ratio: 4 / 3 !important; } }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } .card { padding: 28px 20px; } }
+</style>

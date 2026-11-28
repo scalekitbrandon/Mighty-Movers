@@ -1,0 +1,64 @@
+{
+  "name": "Pasadena",
+  "county": "Harris",
+  "region": "east",
+  "lat": 29.69,
+  "lon": -95.21,
+  "seoTitle": "Pasadena, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Pasadena, TX movers for homes and businesses along SH 225 and the Ship Channel. Licensed, bonded & insured, with your quote in writing first.",
+  "h1": "Movers in Pasadena, TX",
+  "intro": [
+    "Pasadena is one of the largest cities in the Houston area, on the east side along the Houston Ship Channel, with a long history tied to the region's refineries and port industry.",
+    "We move Pasadena homes and businesses — from established neighborhoods to industrial-area offices — with a written plan and quote first."
+  ],
+  "local": {
+    "title": "What to know about moving in Pasadena",
+    "paragraphs": [
+      "Many Pasadena homes were built in the mid-1900s, with single-story layouts, carports or one-car garages, and smaller rooms. Older homes can mean tighter doorways for large furniture, so we plan the path out before moving day.",
+      "Pasadena's industrial corridor along SH 225 and the Ship Channel is home to plenty of offices, shops, and warehouses. Our commercial and logistics services handle moves and deliveries for businesses in the area.",
+      "SH 225, Beltway 8, and I-45 connect Pasadena to the rest of Houston. Freight and refinery traffic along SH 225 is heavy, so we plan routes and timing with that in mind."
+    ]
+  },
+  "areas": {
+    "label": "Pasadena-area neighborhoods we serve",
+    "list": [
+      "Pasadena",
+      "South Houston",
+      "Deer Park",
+      "La Porte",
+      "Golden Acres",
+      "Red Bluff area",
+      "Fairmont Parkway corridor",
+      "SH 225 corridor",
+      "Clear Lake area"
+    ]
+  },
+  "gettingThere": "Pasadena is about 20 miles from our office, by way of the 610 Loop to SH 225 or Beltway 8. It sits next to Deer Park, South Houston, and La Porte.",
+  "popularServices": [
+    "residential-moving",
+    "commercial-moving",
+    "logistics-delivery",
+    "loading-unloading"
+  ],
+  "faqs": [
+    {
+      "question": "Do you move businesses along the Ship Channel?",
+      "answer": "Yes. We move offices and light-commercial spaces and handle deliveries for businesses along SH 225 and the Ship Channel corridor."
+    },
+    {
+      "question": "Can you move large furniture out of an older Pasadena home?",
+      "answer": "Yes. We plan the path out ahead of time and take apart large pieces when doorways are tight."
+    },
+    {
+      "question": "Do you serve Deer Park and La Porte too?",
+      "answer": "Yes. We serve Deer Park, La Porte, South Houston, and the rest of the east side."
+    }
+  ],
+  "nearby": [
+    "pearland",
+    "houston",
+    "atascocita",
+    "bellaire"
+  ],
+  "slug": "pasadena"
+}

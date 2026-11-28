@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import PhotoCta from '../components/PhotoCta.astro';
+import { faqs } from '../data/faqs';
+import { site } from '../data/business';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'FAQs', path: '/faqs/' }];
+---
+
+<SiteLayout
+  title="Houston Moving FAQs | Mighty Movers"
+  description="Answers about moving costs, insurance, video quotes, packing, storage, booking and service areas from a top-rated Houston moving company."
+  schema={{ kind: 'page', breadcrumbs: crumbs, faqs }}
+>
+  <PageHero crumbs={crumbs} eyebrow="FAQs" title="Houston Moving Questions, Answered" intro="The questions we hear most about pricing, insurance, scheduling, and how our moves work." />
+  <section class="section">
+    <div class="container narrow">
+      <Faq items={faqs} bare />
+    </div>
+  </section>
+  <PhotoCta
+    eyebrow="Still have questions?"
+    title="Talk to a real person."
+    text="Call us or request a quote, and we'll answer anything about your move."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    secondary={{ label: 'Get a Free Quote', href: site.quoteHref }}
+    fine="Licensed · Bonded · Insured"
+  />
+</SiteLayout>
+
+<style>
+  .narrow { max-width: calc(860px + var(--gutter) * 2); }
+</style>

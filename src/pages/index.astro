@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HeroCentered from '../components/HeroCentered.astro';
+import TrustBar from '../components/TrustBar.astro';
+import PlanIntro from '../components/PlanIntro.astro';
+import FeaturedServices from '../components/FeaturedServices.astro';
+import ServiceLedger from '../components/ServiceLedger.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import JobPhotos from '../components/JobPhotos.astro';
+import Reviews from '../components/Reviews.astro';
+import RoomPlanner from '../components/RoomPlanner.astro';
+import ProgramSplit from '../components/ProgramSplit.astro';
+import CoverageMap from '../components/CoverageMap.astro';
+import Faq from '../components/Faq.astro';
+import PhotoCta from '../components/PhotoCta.astro';
+import { site } from '../data/business';
+import { processSteps } from '../data/process';
+import { faqs } from '../data/faqs';
+import { jobPhotos } from '../data/jobPhotos';
+
+// Home service cards, in the order the client lists them.
+const featuredOrder = ['residential-moving', 'long-distance-moving', 'commercial-moving', 'loading-unloading', 'logistics-delivery'];
+const featuredAlt: Record<string, string> = {
+  'residential-moving': 'Mover carrying a couch out of a home with packed moving bins',
+  'long-distance-moving': 'Mover loading furniture into a box truck on a city street',
+  'commercial-moving': 'Two people planning a move among packed boxes',
+  'loading-unloading': 'Crew unloading a large crated item from a moving truck',
+  'logistics-delivery': 'Mover stretch-wrapping a mattress for transport',
+};
+const featured = (await getCollection('services'))
+  .filter((s) => s.data.featured)
+  .sort((a, b) => featuredOrder.indexOf(a.data.slug) - featuredOrder.indexOf(b.data.slug));
+const homeFaqs = faqs.slice(0, 6);
+
+// Hero review rotator: verbatim excerpts (whole sentences) from the client's Google reviews.
+const reviewUrl = Object.fromEntries((await getCollection('testimonials')).map((t) => [t.data.name, t.data.url]));
+const heroReviews = [
+  { name: 'Terrin B.', full: 'Terrin Brown', text: 'Absolutely phenomenal service from start to finish! Professional, punctual, and handled every detail with care.' },
+  { name: 'Bri C.', full: 'Bri Clay', text: 'One of the best moving companies ever. Fast, reasonably priced, and efficient.' },
+  { name: 'Alfredo & Kristina R.', full: 'Alfredo & Kristina Ramirez', text: 'My items were picked up and delivered exactly as planned, and everything arrived safely without any issues or complications.' },
+  { name: 'Lygacie B.', full: 'Lygacie Bourgeois', text: 'Clean quick and very mannered. One of the best moving companies I’ve hired to help relocate my family.' },
+  { name: 'Dionne K.', full: 'Dionne Kiser', text: 'I adore these guys for their help with making my first house a home!' },
+].map((r) => ({ name: r.name, text: r.text, href: reviewUrl[r.full] ?? site.googleHref }));
+---
+
+<SiteLayout
+  title="Top-Rated Houston Moving & Logistics Company | Mighty Movers"
+  description="Top-rated Houston moving & logistics company — licensed, bonded & insured. Residential, commercial & long-distance moves plus deliveries. Get a free quote."
+  schema={{ kind: 'home', faqs: homeFaqs }}
+>
+  <HeroCentered
+    image="/images/hero/houston-move-night.webp"
+    imageSm="/images/hero/houston-move-night-sm.webp"
+    googleBadge={{ href: site.googleHref, rating: site.google.rating, count: site.google.count }}
+    reviews={heroReviews}
+    titleLine1="Top-Rated"
+    titleLine2="Houston Moving & Logistics Company"
+    support="Residential, commercial, and long-distance moves across Texas, plus deliveries and logistics — planned in writing before the truck shows up."
+    primary={{ label: 'Get My Free Quote', href: '#quote', icon: 'clipboard' }}
+    phone={{ label: site.phone.label, href: site.phone.href, icon: 'phone' }}
+    secondaryLink={{ label: 'Or send a video of your home and get an instant quote', href: site.videoQuoteHref, icon: 'video' }}
+    proof={['Licensed, Bonded & Insured', `USDOT #${site.credentials.usdot}`, `MC #${site.credentials.mc}`, 'MBE Certified', 'BusinessRate Best of 2026']}
+  />
+
+  <TrustBar />
+
+  <PlanIntro />
+
+  <FeaturedServices
+    eyebrow="What we move"
+    title="Moving and logistics services."
+    link={{ label: 'All services', href: '/services/' }}
+    cards={featured.map((s) => ({
+      title: s.data.title,
+      text: s.data.short,
+      href: `/services/${s.data.slug}/`,
+      icon: s.data.icon,
+      image: s.data.image,
+      alt: featuredAlt[s.data.slug],
+    }))}
+  />
+
+  <ServiceLedger eyebrow="More ways we help" title="Packing, storage, and estate moves." excludeFeatured />
+
+  <ProcessSteps
+    id="process"
+    eyebrow="Systems Over Hustle™"
+    title="Five stages. Every move."
+    intro="We prepare before the work begins. Every job — one room or a whole office — runs through the same process."
+    steps={processSteps}
+    valuesLabel="What we stand on"
+    values={['Licensed', 'Bonded', 'Insured', 'MBE Certified']}
+  />
+
+  <Reviews eyebrow="Google reviews" title="Rated 5 stars by the people we've moved." />
+
+  <JobPhotos
+    eyebrow="Recent jobs"
+    title="Real moves. Real Houston crews."
+    intro="Photos from our own jobs: homes, offices, and deliveries across the Houston area."
+    photos={jobPhotos}
+    link={{ label: 'Get a free quote', href: '#quote' }}
+  />
+
+  <RoomPlanner
+    eyebrow="Room-by-room planner"
+    title="Every room moves differently. We plan for each one."
+    intro="Tap a room to see what to prep before moving day and which part of our service covers it."
+    footer={{ text: 'Want the whole list in order?', link: { label: 'Get the moving checklist', href: '/moving-checklist/' } }}
+  />
+
+  <ProgramSplit
+    badges={[
+      { shape: 'hex', top: 'Certified', main: 'MBE', bottom: 'Minority Business' },
+      { shape: 'circle', top: 'USDOT', main: site.credentials.usdot, bottom: 'Licensed carrier' },
+    ]}
+    eyebrow="Commercial & logistics"
+    title="Moving and logistics for businesses, too."
+    text="Office relocations, multi-stop deliveries, and recurring logistics runs — handled with the same process as a household move. MBE certified and registered in SAM.gov for government work."
+    checklist={[
+      'Office & commercial relocations',
+      'Multi-stop delivery routes',
+      'Recurring logistics runs',
+      'Loading & unloading crews',
+      'Short- & long-term storage',
+      'SAM.gov registered vendor',
+    ]}
+    cta={{ label: 'Request a Commercial Quote', href: '#quote' }}
+    footnote="SAM UEI GRMHXL2TK1D3 · MBE Certified"
+  />
+
+  <CoverageMap
+    eyebrow="Coverage"
+    title="From the Heights to the Grand Parkway."
+    text="Based on the Northwest Freeway, our crews cover Houston and its suburbs every day — and run long-distance moves anywhere in Texas."
+    baseLabel="Based in Northwest Houston"
+  />
+
+  <Faq eyebrow="FAQ" title="Questions, answered." intro="The things Houston customers ask us most before they book." items={homeFaqs} link={{ label: 'All FAQs', href: '/faqs/' }} />
+
+  <PhotoCta
+    id="quote"
+    form
+    eyebrow="One call. One plan."
+    title="Ready for a move that goes to plan?"
+    text="Tell us what's moving and when. We'll build the plan, put the quote in writing, and show up ready."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    fine="10303 Northwest Fwy Ste 536, Houston, TX 77092"
+  />
+</SiteLayout>

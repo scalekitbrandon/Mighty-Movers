@@ -1,0 +1,65 @@
+{
+  "name": "Memorial Villages",
+  "county": "Harris",
+  "region": "west",
+  "lat": 29.77,
+  "lon": -95.52,
+  "seoTitle": "Memorial Villages Movers | Mighty Movers Logistics",
+  "seoDescription": "Movers for Piney Point, Hunters Creek, Bunker Hill, Hedwig, Spring Valley and Hilshire Villages. Careful estate moves, licensed, bonded & insured.",
+  "h1": "Movers in the Memorial Villages",
+  "intro": [
+    "The Memorial Villages are six small cities along Memorial Drive and I-10 in west Houston: Piney Point Village, Hunters Creek Village, Bunker Hill Village, Hedwig Village, Spring Valley Village, and Hilshire Village.",
+    "Known for large wooded lots and some of the area's finest homes, the Villages are where our private estate moving service does much of its work."
+  ],
+  "local": {
+    "title": "What to know about moving in the Memorial Villages",
+    "paragraphs": [
+      "Homes in Piney Point, Hunters Creek, and Bunker Hill sit on large, heavily wooded lots, often behind gates with long driveways. We plan arrival, gate access, and where the truck can safely park with you or your house manager before moving day.",
+      "These homes often hold fine furniture, art, and collections. We document high-value pieces and their condition during the walkthrough, and give them extra protection on the way out and the way in.",
+      "Each village has its own city government and its own rules — Bunker Hill, Hunters Creek, and Piney Point even share a police department. Quiet streets and strict standards mean a move should be planned, discreet, and on time."
+    ]
+  },
+  "areas": {
+    "label": "The Memorial Villages and nearby areas",
+    "list": [
+      "Piney Point Village",
+      "Hunters Creek Village",
+      "Bunker Hill Village",
+      "Hedwig Village",
+      "Spring Valley Village",
+      "Hilshire Village",
+      "Memorial",
+      "Tanglewood",
+      "Spring Branch",
+      "Memorial City area"
+    ]
+  },
+  "gettingThere": "The Villages are about 5 miles from our office, by way of Beltway 8 or the 610 Loop to I-10 and Memorial Drive. They sit between Spring Branch and the Energy Corridor.",
+  "popularServices": [
+    "private-estate-moving",
+    "residential-moving",
+    "packing",
+    "storage"
+  ],
+  "faqs": [
+    {
+      "question": "Do you coordinate with house managers or staff?",
+      "answer": "Yes. Let us know who to work with, and we will plan the schedule, access, and placement with them."
+    },
+    {
+      "question": "How do you protect fine furniture and art?",
+      "answer": "We identify high-value pieces during the walkthrough, record their condition, and give them extra wrapping and handling. Our private estate service is built for homes like these."
+    },
+    {
+      "question": "Which Memorial Villages do you serve?",
+      "answer": "All six: Piney Point, Hunters Creek, Bunker Hill, Hedwig, Spring Valley, and Hilshire Village, plus the surrounding Memorial area."
+    }
+  ],
+  "nearby": [
+    "houston",
+    "jersey-village",
+    "katy",
+    "bellaire"
+  ],
+  "slug": "memorial-villages"
+}

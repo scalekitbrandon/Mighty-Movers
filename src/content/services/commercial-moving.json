@@ -1,0 +1,111 @@
+{
+  "title": "Commercial & Office Moving",
+  "slug": "commercial-moving",
+  "order": 2,
+  "short": "Office and commercial relocations scheduled around your business hours to keep downtime low.",
+  "summary": "Office and commercial relocations coordinated around your operating hours. Furniture, files, and equipment moved on a plan your team can actually follow.",
+  "icon": "building",
+  "featured": true,
+  "seoTitle": "Commercial & Office Movers in Houston | Mighty Movers",
+  "seoDescription": "Houston office and commercial movers. Relocations planned around your business hours to keep downtime low. MBE certified and SAM registered.",
+  "h1": "Commercial & Office Movers in Houston",
+  "intro": "An office move costs money every hour your team cannot work. We plan commercial relocations around your operating hours, move furniture, files, and equipment in a set order, and keep your point of contact updated so your team knows exactly when they are back up and running.",
+  "includes": [
+    "Pre-move walkthrough and a written move plan",
+    "Scheduling around business hours to reduce downtime",
+    "Office furniture, files, and equipment moved and placed",
+    "Labeled, room-by-room placement at the new location",
+    "Multi-stop and phased moves for larger relocations",
+    "Storage for furniture or files during the transition"
+  ],
+  "goodFor": [
+    "Offices, suites, and small businesses",
+    "Retail and commercial spaces",
+    "Phased or after-hours relocations",
+    "Organizations that need an MBE-certified or SAM-registered vendor"
+  ],
+  "faqs": [
+    {
+      "question": "Can you move our office after hours or on a weekend?",
+      "answer": "Tell us your preferred window when you request a quote. Scheduling around business hours is a core part of how we plan commercial moves, and we confirm the timing in your written plan."
+    },
+    {
+      "question": "Are you a certified vendor for government or corporate work?",
+      "answer": "Mighty Movers Logistics is MBE certified and registered in SAM.gov (UEI GRMHXL2TK1D3), and is a federally licensed carrier with USDOT #4213478 and MC #1805535."
+    },
+    {
+      "question": "Can you provide a certificate of insurance for our building?",
+      "answer": "Yes. Send us your building's certificate requirements when you request a quote, and we will coordinate them before moving day."
+    },
+    {
+      "question": "Can you move us in phases?",
+      "answer": "Yes. Larger relocations can be split into phases, so some teams keep working while others move. We plan the order with you."
+    },
+    {
+      "question": "Do you move retail and warehouse spaces too?",
+      "answer": "Yes. Along with offices, we move retail and light-commercial spaces. Tell us about dock access and equipment when you request a quote."
+    }
+  ],
+  "reviews": [
+    "Terrin Brown",
+    "Bri Clay"
+  ],
+  "local": {
+    "eyebrow": "Moving a Houston business",
+    "title": "Office moves across Houston's business districts",
+    "paragraphs": [
+      "Houston's offices are spread across very different districts — Downtown, Uptown and the Galleria, Greenway Plaza, the Energy Corridor, Westchase, the Medical Center, and the office parks along the Beltway and the Grand Parkway. Each has its own building rules, and those rules shape the move.",
+      "Most multi-tenant office buildings require a certificate of insurance before movers can work, and many schedule freight elevators and loading docks by the hour. Some only allow moves after hours or on weekends. We gather those requirements early so the move is approved before the first box is packed.",
+      "For retail, warehouse, and light-industrial spaces, the questions are different: dock height, truck access, and whether the move can happen while the business stays open. We plan the sequence so the pieces your team needs first are unpacked first.",
+      "Downtime is the real cost of an office move. A written plan sets who moves when, what gets labeled where, and when each team will be back at work — and your point of contact gets updates throughout."
+    ]
+  },
+  "pricing": {
+    "intro": "Commercial moves are quoted on the scope of the job. These are the factors that matter most:",
+    "factors": [
+      {
+        "title": "Size and contents",
+        "text": "The number of workstations, offices, files, and pieces of equipment sets the crew and truck count."
+      },
+      {
+        "title": "Building requirements",
+        "text": "Freight elevator windows, loading-dock schedules, and after-hours rules affect timing on both ends."
+      },
+      {
+        "title": "Schedule",
+        "text": "Evening, weekend, and phased moves are planned around your operations and priced into the quote."
+      },
+      {
+        "title": "Distance and stops",
+        "text": "A move within the same building, across Houston, or to multiple locations is planned and priced differently."
+      },
+      {
+        "title": "Packing and storage",
+        "text": "Packing files and equipment, and storing furniture during a build-out, are added to the same written quote."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Pre-move walkthrough",
+      "text": "We review the space, the inventory, and the building rules with your point of contact."
+    },
+    {
+      "title": "Label and pack",
+      "text": "Every item is labeled to its destination room or workstation, so it is placed right the first time."
+    },
+    {
+      "title": "Move on schedule",
+      "text": "The crew works within your approved window, using the freight elevator and dock as scheduled."
+    },
+    {
+      "title": "Place and set up",
+      "text": "Furniture, files, and equipment are placed by the floor plan at the new location."
+    },
+    {
+      "title": "Walkthrough and handoff",
+      "text": "We walk the new space with your contact so your team can get back to work."
+    }
+  ],
+  "image": "/images/services/commercial-moving.webp"
+}

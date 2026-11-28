@@ -1,0 +1,61 @@
+{
+  "slug": "mighty-movers-logistics",
+  "business": {
+    "name": "Mighty Movers Logistics LLC",
+    "industry": "Moving & logistics (residential, commercial, long-distance within Texas)",
+    "audience": "Houston-area homeowners, estate clients, and businesses needing local or in-state moves, packing, storage, and delivery logistics",
+    "founder": "Deshaun Whitfield",
+    "phone": "(346) 422-8091",
+    "email": "deshaun@mmrelocations.net",
+    "address": "10303 Northwest Fwy Ste 536, Houston, TX 77092",
+    "serviceArea": "Houston and surrounding areas; long-distance within Texas (specific towns TBD in astro-seo-architecture)",
+    "credentials": ["USDOT 4213478", "MC 1805535", "SAM UEI GRMHXL2TK1D3", "MBE Certified", "Licensed, Bonded & Insured"],
+    "reviews": "Meritly Top-Rated Moving Company 2026 — 4.9 stars / 33 reviews; BusinessRate Best of 2026 (Google Reviews)",
+    "positioning": "Systems Over Hustle™ — 5-stage process: Assess, Plan, Execute, Document, Review",
+    "currentPlatform": "WordPress + Elementor behind Cloudflare"
+  },
+  "pages": [
+    "Home",
+    "About Us",
+    "Services (hub)",
+    "Residential Moving",
+    "Commercial & Office Moving",
+    "Private Estate Moving",
+    "Long-Distance Moving (Texas)",
+    "Packing & Protection",
+    "Storage Solutions",
+    "Loading & Unloading",
+    "Logistics & Delivery (incl. multi-stop)",
+    "Service Areas (hub + town pages — per astro-seo-architecture)",
+    "Book Now / Free Estimate",
+    "Careers",
+    "Contact",
+    "Blog",
+    "Privacy Policy",
+    "Terms & Conditions"
+  ],
+  "referenceSite": {
+    "used": true,
+    "url": "https://mackeyservicestx.com/",
+    "screenshots": [],
+    "carryOver": ["layout/section structure", "component patterns"],
+    "fonts": "User-specified: Archivo (headings, 500–800) + Montserrat (body, 400–700), matched from affordableairservices.com. Replaces the earlier Mackey fonts."
+  },
+  "brand": {
+    "hasExistingAssets": true,
+    "assets": ["Existing site https://mightymoverslogistics.com/ (logo file still needed — site serves it lazy-loaded; request original from client)"],
+    "colors": {
+      "primary": "#10A4FC",
+      "primaryDeep": "#0075FD",
+      "ink": "#000000",
+      "charcoal": "#393536",
+      "surface": "#F0F0F0",
+      "surfaceAlt": "#F2F2F2"
+    },
+    "colorSource": "Elementor global kit (post-6.css) on mightymoverslogistics.com"
+  },
+  "contentSources": ["Migrate + rewrite from existing site (home, about, services, contact)", "copywriting skill for gaps"],
+  "contentTypes": ["services", "serviceAreas", "testimonials (real reviews only)", "blog", "faqs"],
+  "interactivity": ["Estimate/quote form", "Calendly links for free estimate + virtual survey", "Mobile nav", "FAQ accordions", "Click-to-call"],
+  "hosting": "Cloudflare (default — confirm at astro-deploy)"
+}

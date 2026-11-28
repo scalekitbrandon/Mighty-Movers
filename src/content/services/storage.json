@@ -1,0 +1,110 @@
+{
+  "title": "Storage Solutions",
+  "slug": "storage",
+  "order": 6,
+  "short": "Short- or long-term storage when your move-out and move-in dates don't line up.",
+  "summary": "Closing dates don't line up? Store your belongings short- or long-term between homes, during a remodel, or while your office transitions.",
+  "icon": "warehouse",
+  "featured": false,
+  "seoTitle": "Moving & Storage in Houston, TX | Mighty Movers",
+  "seoDescription": "Short- and long-term storage in Houston when move-out and move-in dates don't line up. One crew handles the move into storage and back out.",
+  "h1": "Moving and Storage in Houston, TX",
+  "intro": "Closing dates rarely line up perfectly. When there is a gap between move-out and move-in, during a remodel, or while an office transitions, your belongings need a safe place to wait. We handle the move into storage and the move back out, so you deal with one company.",
+  "includes": [
+    "Short- and long-term storage options",
+    "Pickup and delivery handled by the same crew",
+    "Inventory of what goes into storage",
+    "Partial storage, with the rest going straight to the new home",
+    "Storage for office furniture and files",
+    "Coordination with your closing or lease dates"
+  ],
+  "goodFor": [
+    "Gaps between closing dates",
+    "Remodels and renovations",
+    "Downsizing and estate transitions",
+    "Office relocations in phases"
+  ],
+  "faqs": [
+    {
+      "question": "Can part of my move go to storage and part to my new home?",
+      "answer": "Yes. Tell us what should go where during your quote, and we will plan the load so the right items go to the right place."
+    },
+    {
+      "question": "How long can I keep items in storage?",
+      "answer": "We offer both short- and long-term storage. Let us know your expected timeline when you request a quote."
+    },
+    {
+      "question": "Can I get something out of storage before my move-in date?",
+      "answer": "Tell us when you set up storage if you may need access. We will plan how items are stored so the ones you need are easy to reach."
+    },
+    {
+      "question": "Do you store office furniture and files?",
+      "answer": "Yes. Storage is available for businesses during build-outs, relocations, and transitions."
+    },
+    {
+      "question": "Should I pack differently for storage?",
+      "answer": "For longer stays, yes. Items should be wrapped and boxed well, especially through Houston's summer heat and humidity. We can handle the packing for you."
+    }
+  ],
+  "reviews": [
+    "Terrin Brown",
+    "Lygacie Bourgeois"
+  ],
+  "local": {
+    "eyebrow": "Storage in Houston",
+    "title": "When your Houston move needs a stop in between",
+    "paragraphs": [
+      "In a market as busy as Houston's, closing dates and lease dates rarely line up perfectly. A buyer needs the house on Friday, but the new place is not ready until the following month. Storage fills that gap, so you do not have to rush either side.",
+      "Storage also helps during a remodel, a home sale where the house needs to be staged, a downsizing, or an office build-out. You can store everything, or just the pieces that are not going straight to the new place.",
+      "Houston's heat and humidity are worth planning for. If you are storing wood furniture, electronics, documents, or anything sensitive through a Houston summer, tell us — we will talk through how it should be packed and stored.",
+      "The advantage of storing with your moving company is one plan: the same crew moves your belongings into storage, keeps an inventory, and delivers them when you are ready. There is no second company and no renting a truck twice."
+    ]
+  },
+  "pricing": {
+    "intro": "Storage is quoted on what you store and for how long:",
+    "factors": [
+      {
+        "title": "How much you store",
+        "text": "The volume of furniture and boxes sets the storage space needed."
+      },
+      {
+        "title": "How long",
+        "text": "A two-week gap between closings and a six-month remodel are priced differently."
+      },
+      {
+        "title": "Moves in and out",
+        "text": "The move into storage and the delivery out are part of the same written quote."
+      },
+      {
+        "title": "Partial storage",
+        "text": "Splitting items between storage and the new home is planned in one move."
+      },
+      {
+        "title": "Packing",
+        "text": "Items going into storage for longer periods benefit from professional packing."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Sort",
+      "text": "We confirm what goes to storage and what goes straight to the new home."
+    },
+    {
+      "title": "Pack and wrap",
+      "text": "Items are packed and wrapped for storage, especially for longer stays."
+    },
+    {
+      "title": "Inventory",
+      "text": "Everything going into storage is listed, so you know exactly what is there."
+    },
+    {
+      "title": "Store",
+      "text": "Your belongings are moved into storage by the same crew."
+    },
+    {
+      "title": "Deliver when ready",
+      "text": "When your new home is ready, we deliver and place everything."
+    }
+  ]
+}

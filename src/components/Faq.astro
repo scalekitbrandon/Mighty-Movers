@@ -1,0 +1,68 @@
+---
+/** FAQ accordion (native <details>). Pass the same list to the page schema as `faqs`. */
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import type { Faq as FaqItem } from '../data/faqs';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  items: FaqItem[];
+  link?: { label: string; href: string };
+  /** Render without the section wrapper/header (for use inside a page body). */
+  bare?: boolean;
+}
+const { eyebrow = 'FAQ', title = 'Questions, answered.', intro, items, link, bare = false } = Astro.props;
+---
+
+{bare ? (
+  <div class="faq">
+    {items.map((f, i) => (
+      <details open={i === 0}>
+        <summary><span>{f.question}</span><Icon name="plus" size={20} /></summary>
+        <p>{f.answer}</p>
+      </details>
+    ))}
+  </div>
+) : (
+  <section class="section section-rule">
+    <div class="container split">
+      <SectionHeader eyebrow={eyebrow} title={title} intro={intro} link={link} bare />
+      <div class="faq">
+        {items.map((f, i) => (
+          <details open={i === 0}>
+            <summary><span>{f.question}</span><Icon name="plus" size={20} /></summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-7); align-items: start; }
+  .split :global(.sh) { flex-direction: column; align-items: flex-start; gap: var(--space-4); position: sticky; top: calc(var(--header-h) + 32px); }
+  .faq { border-top: 1px solid var(--color-border); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 22px 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--color-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex-shrink: 0; color: var(--color-primary-strong); transition: transform 0.2s ease; }
+  details[open] summary :global(svg) { transform: rotate(45deg); }
+  summary:hover { color: var(--color-primary-strong); }
+  details p { margin: 0 0 24px; max-width: 680px; color: var(--color-fg-muted); font-size: 1rem; line-height: 1.7; }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: var(--space-4); }
+    .split :global(.sh) { position: static; }
+  }
+</style>

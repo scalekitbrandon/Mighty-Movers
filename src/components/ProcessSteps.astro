@@ -1,0 +1,62 @@
+---
+/** Blueprint S13 — process steps with left accent rule + values row. */
+import Icon, { type IconName } from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Step { title: string; text: string; icon: IconName }
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  steps: Step[];
+  valuesLabel?: string;
+  values?: string[];
+  id?: string;
+  /** Titles only + link to the full process (keeps repeated text off inner pages). */
+  compact?: { href: string; label: string };
+}
+const { eyebrow, title, intro, steps, valuesLabel, values = [], id, compact } = Astro.props;
+---
+
+<section class:list={['section section-rule', { compact }]} id={id}>
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} intro={intro} link={compact} />
+    <ol class="steps" style={`--n:${steps.length}`}>
+      {steps.map((s, i) => (
+        <li>
+          <span class="ico"><Icon name={s.icon} size={22} /></span>
+          <h3><span class="n">{String(i + 1).padStart(2, '0')}</span> {s.title}</h3>
+          {!compact && <p>{s.text}</p>}
+        </li>
+      ))}
+    </ol>
+    {values.length > 0 && (<div class="values">
+      <p class="v-label">{valuesLabel}</p>
+      <ul role="list">
+        {values.map((v) => <li><Icon name="shield" size={16} /> {v}</li>)}
+      </ul>
+    </div>)}
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 28px; }
+  .steps li { border-left: 3px solid var(--color-primary); padding: 0 0 4px 22px; }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; background: #e3f3fe; color: var(--color-primary-strong); }
+  h3 { margin-top: 26px; font-size: 1.25rem; font-weight: 700; color: var(--color-heading); }
+  .n { color: var(--color-primary); margin-right: 4px; }
+  p { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  .values {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 14px 32px;
+    margin-top: var(--space-7); padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .v-label { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .values ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .values li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-weight: 700; font-size: 0.875rem; text-transform: uppercase; color: var(--color-heading); }
+  .values :global(svg) { color: var(--color-primary-strong); }
+  .compact h3 { margin-top: 18px; }
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, 1fr); row-gap: 40px; } }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+</style>

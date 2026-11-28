@@ -1,0 +1,111 @@
+{
+  "title": "Long-Distance Moving",
+  "slug": "long-distance-moving",
+  "order": 3,
+  "short": "Moves from Houston to anywhere in Texas — Austin, Dallas, San Antonio and beyond.",
+  "summary": "Moving from Houston to Austin, Dallas–Fort Worth, San Antonio, or anywhere else in Texas. One crew, one plan, and clear communication from pickup to delivery.",
+  "icon": "route",
+  "featured": true,
+  "seoTitle": "Long-Distance Movers from Houston, TX | Mighty Movers",
+  "seoDescription": "Long-distance moves from Houston to Austin, Dallas, San Antonio & anywhere in Texas. One crew, one plan, and a written quote before moving day.",
+  "h1": "Long-Distance Movers from Houston to Anywhere in Texas",
+  "intro": "Moving from Houston to Austin, Dallas–Fort Worth, San Antonio, or anywhere else in Texas puts a lot of road between your old home and your new one. We plan the pickup, the drive, and the delivery as one job, so you know when your belongings leave and when they arrive.",
+  "includes": [
+    "A written plan covering pickup, transit, and delivery",
+    "Furniture wrapped and protected for highway travel",
+    "Inventory of what is loaded, so nothing is left to memory",
+    "Clear communication from pickup to delivery",
+    "Optional packing before the move",
+    "Storage if your new home is not ready yet"
+  ],
+  "goodFor": [
+    "Moves from Houston to other Texas cities",
+    "Job relocations and family moves",
+    "Moves that need storage between closings",
+    "Anyone who wants one crew from start to finish"
+  ],
+  "faqs": [
+    {
+      "question": "Which Texas cities do you move to from Houston?",
+      "answer": "We handle long-distance moves from Houston to anywhere in Texas, including Austin, Dallas–Fort Worth, San Antonio, Corpus Christi, and smaller towns in between."
+    },
+    {
+      "question": "How is a long-distance move priced?",
+      "answer": "Long-distance quotes are based on how much is moving, the distance, access at both ends, and any packing or storage. Send a video or request a quote and we will put the price in writing."
+    },
+    {
+      "question": "How long does a long-distance move in Texas take?",
+      "answer": "Moves to Austin, San Antonio, or Dallas–Fort Worth are often loaded and delivered within a day or two. Longer moves take more time. Your written plan includes the timeline."
+    },
+    {
+      "question": "Do you move outside of Texas?",
+      "answer": "Our long-distance service covers moves anywhere in Texas. If you are moving out of state, call us to talk through your options."
+    },
+    {
+      "question": "What if my new home is not ready on moving day?",
+      "answer": "We can store your belongings and deliver when you are ready, so you do not have to rush a closing or pay for a second moving company."
+    }
+  ],
+  "reviews": [
+    "Lygacie Bourgeois",
+    "Kodene"
+  ],
+  "local": {
+    "eyebrow": "Leaving Houston",
+    "title": "Planning a move from Houston to the rest of Texas",
+    "paragraphs": [
+      "The most common long-distance moves out of Houston are up I-45 to Dallas–Fort Worth (about 240 miles), west on I-10 to San Antonio (about 200 miles), and northwest on US-290 to Austin (about 165 miles). Most of those are a same-day drive, but the load, the drive, and the unload still have to fit together into one plan.",
+      "Longer moves — to the Rio Grande Valley, Lubbock, Amarillo, or El Paso, which is roughly 750 miles away — take more coordination: when the truck leaves, when it arrives, and where your belongings wait if your new home is not ready.",
+      "Getting out of Houston is part of the plan too. Leaving before rush hour on I-10, I-45, or US-290 can save hours, and summer heat and fast-moving storms shape when we load and how we protect what is on the truck.",
+      "The biggest risk in a long-distance move is closing dates that do not line up. If there is a gap, we can hold your belongings in storage and deliver when you are ready — with the same crew and one plan."
+    ]
+  },
+  "pricing": {
+    "intro": "Long-distance quotes come down to what is moving and how far. Here is what we look at:",
+    "factors": [
+      {
+        "title": "Weight and volume",
+        "text": "How much is moving sets the truck size and crew. A thorough video walkthrough makes this accurate."
+      },
+      {
+        "title": "Distance",
+        "text": "Houston to Austin is a very different trip than Houston to El Paso. Mileage and drive time are part of every quote."
+      },
+      {
+        "title": "Access at both ends",
+        "text": "Stairs, elevators, long carries, and parking at your old and new homes all affect timing."
+      },
+      {
+        "title": "Packing",
+        "text": "Most long-distance customers add packing so everything is wrapped for highway travel."
+      },
+      {
+        "title": "Storage",
+        "text": "If your new home is not ready, storage in between is priced into the same written quote."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Inventory and protect",
+      "text": "The crew confirms what is moving, wraps furniture for the road, and records an inventory."
+    },
+    {
+      "title": "Load for the highway",
+      "text": "The truck is loaded tight and balanced so nothing shifts on the drive."
+    },
+    {
+      "title": "Transit",
+      "text": "You know when the truck leaves Houston and when to expect it at the other end."
+    },
+    {
+      "title": "Deliver and place",
+      "text": "Furniture and boxes go into the right rooms at your new home, and large pieces are reassembled."
+    },
+    {
+      "title": "Check against inventory",
+      "text": "We confirm everything on the inventory arrived before we leave."
+    }
+  ],
+  "image": "/images/services/long-distance-moving.webp"
+}

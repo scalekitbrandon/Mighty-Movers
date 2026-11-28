@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/business';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Thank You', path: '/thank-you/' }];
+---
+
+<SiteLayout title="Thank You | Mighty Movers" description="Thanks for your request. Mighty Movers Logistics will be in touch shortly about your move." noindex>
+  <PageHero crumbs={crumbs} eyebrow="Request received" title="Thank you — we've got your request." intro="We'll be in touch shortly to confirm the details of your move. If you sent a video quote request, watch your phone and email for where to send your walkthrough." noCtas>
+    <p class="call">Need us sooner? Call <a href={site.phone.href}>{site.phone.label}</a>.</p>
+  </PageHero>
+</SiteLayout>
+
+<style>
+  .call { margin: 24px 0 0; font-size: 1.125rem; font-weight: 600; color: #fff !important; }
+  .call a { color: var(--color-accent-on-dark); }
+</style>

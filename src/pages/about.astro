@@ -1,0 +1,72 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import PhotoCta from '../components/PhotoCta.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/business';
+import { processSteps } from '../data/process';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'About', path: '/about/' }];
+const creds = [
+  { t: `USDOT #${site.credentials.usdot}`, d: 'Federally registered motor carrier' },
+  { t: `MC #${site.credentials.mc}`, d: 'FMCSA operating authority' },
+  { t: 'MBE Certified', d: 'Minority Business Enterprise' },
+  { t: 'SAM.gov Registered', d: 'UEI GRMHXL2TK1D3 — eligible for government work' },
+  { t: 'Bonded & Insured', d: 'Protection on every job' },
+  { t: 'BusinessRate Best of 2026', d: 'Award winner, powered by Google Reviews' },
+];
+---
+
+<SiteLayout
+  title="About Mighty Movers Logistics | Houston Movers"
+  description="Meet Mighty Movers Logistics: a Houston moving company founded by Deshaun Whitfield and built on a clear process — Systems Over Hustle™."
+  schema={{ kind: 'about', breadcrumbs: crumbs }}
+>
+  <PageHero crumbs={crumbs} eyebrow="About us" title="Built on a Clear Process, Not Hustle" intro="Mighty Movers Logistics is a Houston moving and logistics company that prepares before the work begins — so moving day runs on a plan, not on guesswork." />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <SectionHeader eyebrow="Our story" title="Founded by a mover, for the people we move" />
+        <!-- CLIENT TO REVIEW: founder story drawn from the current About page. -->
+        <div class="prose">
+          <p>Founder Deshaun Whitfield started working in the moving industry as a teenager. Years of lifting, loading, and seeing what makes a move go right — and wrong — led him to found Mighty Movers Logistics with one idea at its core: prepare before the work begins.</p>
+          <p>That idea became <strong>Systems Over Hustle™</strong>. Every move, from a one-bedroom apartment to a full office, runs through the same five stages: assess, plan, execute, document, and review. You get the plan and the price in writing before moving day, a crew that arrives knowing the job, and a clear record of how it went.</p>
+          <p>Today Mighty Movers Logistics serves Houston and its surrounding communities from our office on the Northwest Freeway, and handles long-distance moves across Texas.</p>
+        </div>
+      </div>
+      <aside class="creds">
+        <h2 class="h">Licensed &amp; accredited</h2>
+        <ul role="list">
+          {creds.map((c) => <li><Icon name="shield" size={20} /><span><strong>{c.t}</strong>{c.d}</span></li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <ProcessSteps id="process" eyebrow="Systems Over Hustle™" title="Five stages. Every move." intro="We prepare before the work begins. Every job — one room or a whole office — runs through the same process." steps={processSteps} valuesLabel="What we stand on" values={['Licensed', 'Bonded', 'Insured', 'MBE Certified']} />
+  <PhotoCta
+    eyebrow="One call. One plan."
+    title="Ready for a move that goes to plan?"
+    text="Tell us what's moving and when. We'll build the plan, put the quote in writing, and show up ready."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    secondary={{ label: 'Get a Free Quote', href: site.quoteHref }}
+    fine="10303 Northwest Fwy Ste 536, Houston, TX 77092"
+  />
+</SiteLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-7); align-items: start; }
+  .prose p { margin: 0 0 18px; font-size: 1.0625rem; line-height: 1.75; color: var(--color-fg-muted); max-width: 640px; }
+  .prose strong { color: var(--color-heading); }
+  .creds { padding: 36px 32px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .h { font-size: 1.375rem; color: var(--color-heading); margin-bottom: 20px; }
+  .creds ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .creds li { display: flex; gap: 12px; }
+  .creds :global(svg) { flex-shrink: 0; color: var(--color-primary-strong); margin-top: 2px; }
+  .creds span { display: flex; flex-direction: column; gap: 2px; font-size: 0.875rem; color: var(--color-fg-muted); }
+  .creds strong { font-family: var(--font-heading); font-size: 1rem; color: var(--color-heading); }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } .creds { padding: 28px 20px; } }
+</style>

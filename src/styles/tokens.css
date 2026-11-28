@@ -1,0 +1,73 @@
+/*
+  Mighty Movers Logistics — design tokens.
+  Colors: client's Elementor global kit (mightymoverslogistics.com).
+  Fonts: Archivo (headings) + Montserrat (body) — user-specified, matched from affordableairservices.com. Self-hosted via @fontsource-variable (no Google Fonts request).
+  Components reference these names only — no raw hex inside components.
+*/
+:root {
+  /* Client palette */
+  --mm-sky: #10a4fc;        /* client primary / accent */
+  --mm-blue: #0075fd;       /* client deep blue */
+  --mm-charcoal: #393536;   /* client charcoal */
+  --mm-gray-1: #f0f0f0;     /* client light surface */
+  --mm-gray-2: #f2f2f2;
+
+  /* Derived shades (for contrast — white text needs ≥4.5:1, sky/blue don't hit it at body sizes) */
+  --mm-blue-ink: #0058c8;   /* white text on this = 6.5:1 */
+  --mm-navy: #08356e;       /* headings on light, dark buttons */
+  --mm-sky-soft: #7fd0ff;   /* brand color on dark backgrounds (eyebrows, numbers) */
+
+  /* Semantic */
+  --color-bg: #ffffff;
+  --color-fg: #16181c;
+  --color-fg-muted: #4a4f57;
+  --color-heading: var(--mm-navy);
+  --color-primary: var(--mm-sky);          /* button fill; pair with dark text */
+  --color-primary-fg: #04111f;
+  --color-primary-strong: var(--mm-blue-ink); /* button fill; pair with white text */
+  --color-primary-strong-fg: #ffffff;
+  --color-accent: var(--mm-sky);
+  --color-accent-on-dark: var(--mm-sky-soft);
+  --color-surface: var(--mm-gray-1);
+  --color-muted: var(--mm-gray-2);
+  --color-border: #dcdfe3;
+
+  --color-ink: #06080b;                    /* utility bar, dark sections */
+  --color-ink-2: #0d1117;
+  --color-ink-fg: #ffffff;
+  --color-ink-fg-muted: #b9c0c9;
+  --color-ink-border: rgba(255, 255, 255, 0.1);
+
+  --font-heading: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-max: 800;
+  --font-weight-heading: 700;
+  --font-weight-button: 700;
+
+  /* Square corners — no radius */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 120px;
+
+  --container-max: 1200px;
+  --gutter: 24px;
+  --header-h: 84px;
+}
+
+[data-theme='dark'] {
+  --color-bg: var(--color-ink);
+  --color-fg: var(--color-ink-fg);
+  --color-muted: var(--color-ink-2);
+  --color-border: var(--color-ink-border);
+}
+

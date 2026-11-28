@@ -1,0 +1,81 @@
+---
+/** Blueprint S9 — dark 2-col: lead + stat blocks | stacked link cards. */
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Stat { value: string; label: string }
+interface LinkCard { title: string; text: string; href: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  stats: Stat[];
+  cardsLabel: string;
+  cards: LinkCard[];
+  note: { text: string; href: string };
+}
+const { eyebrow, title, lead, stats, cardsLabel, cards, note } = Astro.props;
+---
+
+<section class="section section-dark">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} />
+    <div class="split">
+      <div>
+        <p class="lead big">{lead}</p>
+        <ul class="stats" role="list">
+          {stats.map((s) => (
+            <li><span class="v">{s.value}</span><span class="l">{s.label}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="cards-label">{cardsLabel}</p>
+        <ul class="cards" role="list">
+          {cards.map((c) => (
+            <li>
+              <a class="lc" href={c.href}>
+                <span><strong>{c.title}</strong><span>{c.text}</span></span>
+                <Icon name="chevronRight" size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="note" href={note.href}><Icon name="phone" size={16} /> {note.text}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-7); align-items: start; }
+  .big { font-size: 1.1875rem; margin: 0; max-width: 620px; }
+  .stats { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .stats li { position: relative; border-top: 1px solid var(--color-ink-border); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .stats li::before { content: ''; position: absolute; top: -2px; left: 0; width: 56px; height: 3px; background: var(--color-primary); }
+  .v { font-family: var(--font-heading); font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; line-height: 1; color: var(--color-primary); }
+  .l { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-fg-muted); line-height: 1.4; }
+  .cards-label { margin: 0 0 12px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-fg-muted); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .lc {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    padding: 22px 22px 22px 20px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff; text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .lc:hover { background: rgba(255, 255, 255, 0.11); }
+  .lc > span { display: flex; flex-direction: column; gap: 6px; }
+  .lc strong { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; }
+  .lc > span > span { font-size: 0.9rem; color: var(--color-ink-fg-muted); }
+  .lc :global(svg) { color: var(--color-accent-on-dark); flex-shrink: 0; margin-top: 2px; }
+  .note { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 0.9375rem; color: var(--color-ink-fg-muted); text-decoration: none; }
+  .note :global(svg) { color: var(--color-accent-on-dark); }
+  .note:hover { color: #fff; }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

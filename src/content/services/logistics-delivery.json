@@ -1,0 +1,111 @@
+{
+  "title": "Logistics & Delivery",
+  "slug": "logistics-delivery",
+  "order": 8,
+  "short": "Single-item deliveries, multi-stop runs, and recurring logistics for businesses.",
+  "summary": "Furniture deliveries, multi-stop routes, and recurring business logistics. Pickup, transport, and placement handled with the same process as a full move.",
+  "icon": "truck",
+  "featured": true,
+  "seoTitle": "Logistics & Delivery Services in Houston | Mighty Movers",
+  "seoDescription": "Houston furniture delivery, multi-stop routes & recurring business logistics, handled with the same planned process as a full move.",
+  "h1": "Logistics and Delivery Services in Houston",
+  "intro": "Not every job is a full move. We handle single-item and furniture deliveries, multi-stop routes, and recurring logistics for businesses, with pickup, transport, and placement handled on the same planned process we use for every move.",
+  "includes": [
+    "Furniture and large-item delivery",
+    "Multi-stop pickup and delivery routes",
+    "Recurring logistics for businesses",
+    "Store, showroom, and warehouse pickups",
+    "Placement and setup at the destination",
+    "Delivery requests scheduled to your window"
+  ],
+  "goodFor": [
+    "Retailers and furniture stores",
+    "Businesses with recurring delivery needs",
+    "Marketplace and estate-sale purchases",
+    "Office furniture and equipment"
+  ],
+  "faqs": [
+    {
+      "question": "Do you deliver single items, like one piece of furniture?",
+      "answer": "Yes. Single-item and furniture deliveries are part of our logistics service. Tell us the pickup and delivery addresses and the item size when you request a quote."
+    },
+    {
+      "question": "Can you set up recurring deliveries for my business?",
+      "answer": "Yes. We handle recurring logistics runs for businesses. Reach out with your volume and schedule, and we will build a plan around it."
+    },
+    {
+      "question": "Can you pick up furniture I bought from a store or a private seller?",
+      "answer": "Yes. Give us the pickup address and details about the item, and we will plan the pickup and delivery."
+    },
+    {
+      "question": "Do you work with interior designers and stagers?",
+      "answer": "Yes. Multi-stop pickups and deliveries for designers and home stagers are part of our logistics service."
+    },
+    {
+      "question": "Do you deliver outside of Houston?",
+      "answer": "We deliver across the Greater Houston area and can handle longer deliveries within Texas. Tell us both addresses when you request a quote."
+    }
+  ],
+  "reviews": [
+    "Terrin Brown",
+    "Alfredo & Kristina Ramirez"
+  ],
+  "local": {
+    "eyebrow": "Logistics in Houston",
+    "title": "Delivery and logistics across a city this big",
+    "paragraphs": [
+      "Houston covers more than 600 square miles, and getting a single piece of furniture from a showroom in the Galleria area to a home in Katy or Kingwood can take most of a morning. A delivery plan has to account for distance, traffic, and the access at both ends.",
+      "We handle deliveries for homeowners and for businesses: furniture stores and showrooms, interior designers, estate sales, and pickups from marketplace sellers. Items are wrapped, loaded, and placed where they belong — not left at the curb.",
+      "Multi-stop routes work well for designers staging a home, businesses moving equipment between locations, or anyone collecting furniture from several places. We plan the route so stops happen in an order that makes sense.",
+      "For businesses with ongoing needs, recurring logistics runs give you a crew and a schedule you can count on, handled with the same planned process as a full move."
+    ]
+  },
+  "pricing": {
+    "intro": "Delivery and logistics are quoted on the route and the items:",
+    "factors": [
+      {
+        "title": "Items",
+        "text": "One piece of furniture and a full room of furniture are planned and priced differently."
+      },
+      {
+        "title": "Stops",
+        "text": "Single deliveries, multi-stop routes, and recurring runs each have their own plan."
+      },
+      {
+        "title": "Distance",
+        "text": "Where the pickup and delivery are across the Houston area affects drive time."
+      },
+      {
+        "title": "Access",
+        "text": "Stairs, elevators, and placement at the destination add time."
+      },
+      {
+        "title": "Schedule",
+        "text": "Delivery windows and recurring schedules are set to fit your needs."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Confirm the route",
+      "text": "We confirm the pickup, stops, and delivery addresses and your time window."
+    },
+    {
+      "title": "Pickup and protect",
+      "text": "Items are inspected, wrapped, and loaded securely."
+    },
+    {
+      "title": "Transport",
+      "text": "The route is driven in a planned order across Houston."
+    },
+    {
+      "title": "Place and set up",
+      "text": "Items are carried in and placed where you want them."
+    },
+    {
+      "title": "Confirm delivery",
+      "text": "We confirm the delivery with you or your customer."
+    }
+  ],
+  "image": "/images/services/logistics-delivery.webp"
+}

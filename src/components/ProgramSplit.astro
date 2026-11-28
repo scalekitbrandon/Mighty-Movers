@@ -1,0 +1,83 @@
+---
+/** Blueprint S11 — dark 2-col: credential badges | eyebrow/H2/para/checklist/CTA/footnote. */
+import Icon from './Icon.astro';
+
+interface Badge { top: string; main: string; bottom: string; shape: 'hex' | 'circle' }
+interface Props {
+  badges: Badge[];
+  eyebrow: string;
+  title: string;
+  text: string;
+  checklist: string[];
+  cta: { label: string; href: string };
+  footnote: string;
+}
+const { badges, eyebrow, title, text, checklist, cta, footnote } = Astro.props;
+---
+
+<section class="section section-dark">
+  <div class="container split">
+    <div class="badges" aria-hidden="true">
+      {badges.map((b) => (
+        <div class:list={['badge', b.shape]}>
+          <span class="b-top">{b.top}</span>
+          <span class="b-main">{b.main}</span>
+          <span class="b-bottom">{b.bottom}</span>
+        </div>
+      ))}
+    </div>
+    <div>
+      <p class="eyebrow-label">{eyebrow}</p>
+      <h2 class="h2">{title}</h2>
+      <p class="lead">{text}</p>
+      <ul class="checks" role="list">
+        {checklist.map((c) => <li><Icon name="thumbsUp" size={18} /> {c}</li>)}
+      </ul>
+      <a class="cta" href={cta.href}>{cta.label} <Icon name="chevronRight" size={16} /></a>
+      <p class="foot">{footnote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--space-7); align-items: center; }
+  .badges { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .badge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    width: 190px; height: 210px;
+    color: #fff;
+  }
+  .hex {
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(160deg, var(--mm-blue) 0%, var(--mm-navy) 100%);
+  }
+  .circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, var(--mm-navy) 58%, var(--mm-sky) 59%, var(--mm-sky) 64%, var(--mm-navy) 65%);
+  }
+  .b-top, .b-bottom { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-on-dark); }
+  .b-main { font-family: var(--font-heading); font-weight: 800; font-size: 2.5rem; letter-spacing: -0.03em; line-height: 1.05; margin-block: 4px; }
+  .circle .b-main { font-size: 1.5rem; }
+  .lead { margin: 18px 0 0; max-width: 560px; }
+  .checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9375rem; color: #e3e8ee; }
+  .checks :global(svg) { color: var(--color-accent-on-dark); flex-shrink: 0; margin-top: 2px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 32px;
+    min-height: 52px; padding: 0 24px;
+    background: var(--color-primary); color: var(--color-primary-fg);
+    font-family: var(--font-heading); font-weight: 700; text-decoration: none;
+  }
+  .cta:hover { filter: brightness(1.08); }
+  .foot { margin: 18px 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--color-accent-on-dark) !important; }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 1fr; }
+    .badges { order: 2; }
+  }
+  @media (max-width: 560px) {
+    .checks { grid-template-columns: 1fr; }
+    .badge { width: 150px; height: 166px; }
+    .circle { width: 160px; height: 160px; }
+    .b-main { font-size: 2rem; }
+  }
+</style>

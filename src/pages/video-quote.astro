@@ -1,0 +1,76 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/business';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Video Quote', path: '/video-quote/' }];
+const steps = [
+  { icon: 'clipboard', t: 'Send your details', d: 'Fill out the short form on this page.' },
+  { icon: 'video', t: 'Record a walkthrough', d: 'We follow up with where to send it. Walk each room with your phone, opening closets and cabinets.' },
+  { icon: 'check', t: 'Get your quote', d: 'We see exactly what is moving — no in-home visit — and send your quote fast.' },
+] as const;
+const tips = [
+  'Film in landscape and walk slowly, room by room',
+  'Open closets, cabinets, and the garage',
+  'Point out anything heavy, fragile, or valuable',
+  'Show stairs, elevators, and where the truck can park',
+  'Mention anything that is not coming with you',
+];
+const videoFaqs = [
+  { question: 'How long should my video be?', answer: 'Most homes take 5 to 10 minutes. Walk every room, including closets, the garage, and any storage areas, so nothing is missed.' },
+  { question: 'Do I need a special app?', answer: 'No. Record with your phone camera. After you send the form, we follow up with where to send the video.' },
+  { question: 'Is a video quote as accurate as an in-home visit?', answer: 'A thorough walkthrough video shows us the same things we would look for in person: what is moving, how much, and the access at your home.' },
+];
+---
+
+<SiteLayout
+  title="Video Moving Quote in Houston | Mighty Movers"
+  description="Skip the in-home visit. Send a quick video of your home and get a fast moving quote from a top-rated Houston moving company."
+  schema={{ kind: 'contact', breadcrumbs: crumbs, faqs: videoFaqs }}
+>
+  <PageHero crumbs={crumbs} eyebrow="Video quote" title="Send a Video. Get Your Moving Quote." intro="No in-home visit, no measuring, no waiting around. Walk us through your home on your phone and get your quote back fast." noCtas />
+
+  <section class="section">
+    <div class="container">
+      <ol class="how">
+        {steps.map((s, i) => (
+          <li><span class="ico"><Icon name={s.icon} size={22} /></span><span class="n">Step {i + 1}</span><strong>{s.t}</strong><p>{s.d}</p></li>
+        ))}
+      </ol>
+      <div class="split">
+        <div class="card" id="start">
+          <h2 class="h">Start your video quote</h2>
+          <QuoteForm kind="video" id="video-quote" />
+        </div>
+        <aside>
+          <h2 class="h">Tips for a great video</h2>
+          <ul class="tips" role="list">{tips.map((t) => <li><Icon name="check" size={18} /> {t}</li>)}</ul>
+          <p class="call">Questions? Call <a href={site.phone.href}>{site.phone.label}</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Faq eyebrow="Video quote FAQ" title="How video quotes work" items={videoFaqs} link={{ label: 'All FAQs', href: '/faqs/' }} />
+</SiteLayout>
+
+<style>
+  .how { list-style: none; margin: 0 0 var(--space-7); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .how li { border-left: 3px solid var(--color-primary); padding-left: 22px; }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; background: #e3f3fe; color: var(--color-primary-strong); }
+  .n { display: block; margin-top: 18px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary-strong); }
+  .how strong { display: block; margin-top: 6px; font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-heading); }
+  .how p { margin: 8px 0 0; color: var(--color-fg-muted); }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-7); align-items: start; }
+  .card { padding: 40px 36px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .h { font-size: 1.5rem; color: var(--color-heading); margin-bottom: 24px; }
+  .tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .tips li { display: flex; gap: 12px; }
+  .tips :global(svg) { flex-shrink: 0; margin-top: 3px; color: var(--color-primary-strong); }
+  .call { margin-top: 28px; font-weight: 600; }
+  .call a { color: var(--color-primary-strong); }
+  @media (max-width: 960px) { .how, .split { grid-template-columns: 1fr; } .card { padding: 28px 20px; } }
+</style>

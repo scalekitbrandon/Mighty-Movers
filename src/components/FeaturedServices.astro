@@ -1,0 +1,99 @@
+---
+/** Home services: photo-top cards with icon, index, title, blurb, link. 3-up grid; a short last row centers. */
+import Icon, { type IconName } from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+
+interface Card { title: string; text: string; href: string; icon: IconName; image?: string; alt?: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  link: { label: string; href: string };
+  cards: Card[];
+}
+const { eyebrow, title, link, cards } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} link={link} />
+    <ul class="grid" role="list" data-count={cards.length}>
+      {cards.map((c, i) => (
+        <li>
+          <a class="card" href={c.href}>
+            <span class="media">
+              <span class="frame">
+                {c.image
+                  ? <img src={c.image} alt={c.alt ?? ''} width="624" height="331" loading="lazy" decoding="async" />
+                  : <span class="art" aria-hidden="true"><Icon name={c.icon} size={120} /></span>}
+              </span>
+              <span class="ico" aria-hidden="true"><Icon name={c.icon} size={20} /></span>
+            </span>
+            <span class="body">
+              <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+              <span class="title">{c.title}</span>
+              <span class="text">{c.text}</span>
+              <span class="more">Explore <Icon name="chevronRight" size={14} /></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .grid > li { grid-column: span 2; }
+  /* 5 cards: center the last two under the first three */
+  .grid[data-count='5'] > li:nth-child(4) { grid-column: 2 / span 2; }
+  .grid[data-count='5'] > li:nth-child(5) { grid-column: 4 / span 2; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover { box-shadow: inset 0 0 0 2px var(--color-primary-strong), 0 14px 30px -18px rgba(6, 8, 11, 0.35); transform: translateY(-2px); }
+  .media {
+    position: relative;
+    display: block;
+    aspect-ratio: 624 / 331;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--mm-navy) 0%, var(--color-ink) 75%);
+  }
+  .media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .media img { transform: scale(1.04); }
+  .art { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(127, 208, 255, 0.2); }
+  .ico {
+    position: absolute; z-index: 1; left: 20px; bottom: 0; transform: translateY(50%);
+    display: grid; place-items: center; width: 44px; height: 44px;
+    background: var(--color-primary); color: var(--color-ink);
+  }
+  .body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 34px 24px 26px; }
+  .idx { align-self: flex-end; margin-top: -22px; font-family: var(--font-heading); font-weight: 700; font-size: 0.875rem; color: var(--color-primary-strong); }
+  .title { font-family: var(--font-heading); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--color-heading); }
+  .text { flex: 1; font-size: 0.9375rem; line-height: 1.6; color: var(--color-fg-muted); }
+  .more {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-primary-strong);
+  }
+  .card:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid > li, .grid[data-count] > li:nth-child(n) { grid-column: auto; }
+    .grid[data-count='5'] > li:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid[data-count='5'] > li:nth-child(5) { width: auto; justify-self: stretch; }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+/** Home "Recent jobs" gallery: uniform 4:3 tiles, click to enlarge. Placeholder tiles fill a short list. */
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import type { JobPhoto } from '../data/jobPhotos';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  photos: JobPhoto[];
+  link?: { label: string; href: string };
+}
+const { eyebrow, title, intro, photos, link } = Astro.props;
+const SLOTS = 4;
+const shown = photos.slice(0, Math.max(SLOTS, photos.length));
+const placeholders = Math.max(0, SLOTS - shown.length);
+---
+
+<section class="section section-rule jobs">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} intro={intro} link={link} />
+    <ul class="grid" role="list">
+      {shown.map((p, i) => (
+        <li>
+          <button class="tile" type="button" data-full={p.src} data-alt={p.alt} data-caption={p.caption ?? ''} aria-label={`View larger: ${p.alt}`}>
+            <img src={p.thumb ?? p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+            {p.caption && <span class="cap">{p.caption}</span>}
+            <span class="zoom" aria-hidden="true"><Icon name="expand" size={16} /></span>
+          </button>
+        </li>
+      ))}
+      {Array.from({ length: placeholders }).map(() => (
+        <li>
+          <div class="tile ph" aria-hidden="true">
+            <Icon name="camera" size={34} />
+            <span>Job photo coming soon</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog class="lightbox" data-lightbox aria-label="Job photo">
+    <button class="lb-close" type="button" data-close aria-label="Close"><Icon name="close" size={22} /></button>
+    <img alt="" />
+    <p class="lb-cap"></p>
+  </dialog>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('[data-lightbox]').forEach((dlg) => {
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector<HTMLElement>('.lb-cap')!;
+    dlg.closest('section')?.querySelectorAll<HTMLButtonElement>('button[data-full]').forEach((b) => {
+      b.addEventListener('click', () => {
+        img.src = b.dataset.full!;
+        img.alt = b.dataset.alt ?? '';
+        cap.textContent = b.dataset.caption ?? '';
+        cap.hidden = !cap.textContent;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+</script>
+
+<style>
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .grid > li { aspect-ratio: 4 / 3; }
+  .tile {
+    position: relative;
+    display: block;
+    width: 100%; height: 100%;
+    padding: 0; border: 0;
+    overflow: hidden;
+    background: var(--color-ink);
+    cursor: zoom-in;
+  }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .tile:hover img { transform: scale(1.04); }
+  .tile:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  .cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 28px 16px 14px;
+    background: linear-gradient(transparent, rgba(6, 8, 11, 0.85));
+    color: #fff; font-size: 0.875rem; font-weight: 600; text-align: left;
+  }
+  .zoom {
+    position: absolute; top: 12px; right: 12px;
+    display: grid; place-items: center; width: 34px; height: 34px;
+    background: rgba(6, 8, 11, 0.6); color: #fff;
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .tile:hover .zoom, .tile:focus-visible .zoom { opacity: 1; }
+  .ph {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    cursor: default;
+    color: rgba(127, 208, 255, 0.55);
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    background:
+      radial-gradient(80% 70% at 70% 20%, rgba(16, 164, 252, 0.25), transparent 70%),
+      linear-gradient(160deg, var(--mm-navy) 0%, var(--color-ink) 80%);
+  }
+
+  .lightbox {
+    max-width: min(1100px, 94vw); max-height: 92vh;
+    padding: 0; border: 0; background: transparent; overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(6, 8, 11, 0.88); }
+  .lightbox img { display: block; max-width: 100%; max-height: 84vh; margin: 0 auto; }
+  .lb-cap { margin: 12px 0 0; color: #fff; text-align: center; font-weight: 600; }
+  .lb-close {
+    position: absolute; top: -48px; right: 0;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 0; background: #fff; color: var(--color-ink); cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+  @media (max-width: 480px) {
+    .cap { padding: 22px 10px 8px; font-size: 0.75rem; }
+    .ph span { font-size: 0.6875rem; text-align: center; padding: 0 8px; }
+  }
+</style>

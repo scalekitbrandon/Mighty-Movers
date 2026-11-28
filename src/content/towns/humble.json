@@ -1,0 +1,63 @@
+{
+  "name": "Humble",
+  "county": "Harris",
+  "region": "northeast",
+  "lat": 29.99,
+  "lon": -95.26,
+  "seoTitle": "Humble, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Humble, TX movers near Bush Intercontinental, Lake Houston and US-59. Licensed, bonded & insured local movers, with your quote in writing first.",
+  "h1": "Movers in Humble, TX",
+  "intro": [
+    "Humble sits on the northeast side of Houston, between George Bush Intercontinental Airport and Lake Houston, with a historic main street and neighborhoods spreading out in every direction.",
+    "Being so close to the airport makes Humble a common landing spot for people relocating to Houston for work — and we help them get settled."
+  ],
+  "local": {
+    "title": "What to know about moving in Humble",
+    "paragraphs": [
+      "Many Humble moves are relocations: people arriving for jobs near the airport or across the north side, often moving into a rental first and a purchased home later. Our storage service bridges the gap between the two.",
+      "Neighborhoods around Humble range from older homes near Main Street to newer subdivisions toward Atascocita and Kingwood. Some areas near the San Jacinto River and Lake Houston have lower-lying streets, so we watch the weather around heavy rain.",
+      "US-59 (I-69) and Beltway 8 are the main routes to Humble, and the Hardy Toll Road is often faster for trips from the northwest side."
+    ]
+  },
+  "areas": {
+    "label": "Humble-area communities we serve",
+    "list": [
+      "Old Town Humble",
+      "Fall Creek",
+      "Walden on Lake Houston",
+      "Summerwood",
+      "Eagle Springs",
+      "Foxwood",
+      "Deerbrook area",
+      "Lake Houston area"
+    ]
+  },
+  "gettingThere": "Humble is about 20 miles from our office, by way of Beltway 8 or the Hardy Toll Road to US-59 (I-69). It is next door to Kingwood and Atascocita.",
+  "popularServices": [
+    "residential-moving",
+    "storage",
+    "long-distance-moving",
+    "logistics-delivery"
+  ],
+  "faqs": [
+    {
+      "question": "Can you store my things while I find a permanent home in Humble?",
+      "answer": "Yes. Many people relocating near the airport rent first and buy later. We can store what you do not need right away and deliver it when you are ready."
+    },
+    {
+      "question": "Do you reschedule for heavy rain?",
+      "answer": "We watch the forecast before every move. If storms make streets unsafe, we talk with you about the best time to load so your belongings stay protected."
+    },
+    {
+      "question": "Do you move between Humble, Kingwood, and Atascocita?",
+      "answer": "Yes. These three areas sit side by side on the northeast side, and moves between them are short and common."
+    }
+  ],
+  "nearby": [
+    "kingwood",
+    "atascocita",
+    "spring",
+    "houston"
+  ],
+  "slug": "humble"
+}

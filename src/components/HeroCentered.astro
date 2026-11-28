@@ -1,0 +1,322 @@
+---
+/**
+ * Full-bleed centered hero, built for one decision:
+ * proof eyebrow → H1 (2nd line highlighted) → benefit subhead →
+ * ONE primary CTA + call → single secondary text link → proof line.
+ */
+import Icon, { type IconName } from './Icon.astro';
+import GoogleG from './GoogleG.astro';
+
+interface Cta { label: string; href: string; icon: IconName }
+
+interface Review { text: string; name: string; href: string }
+
+interface Props {
+  eyebrow?: string;
+  /** Google review badge shown in place of the eyebrow. Rating/count only render when both are set. */
+  googleBadge?: { href: string; rating?: string | null; count?: number | null };
+  /** Verbatim Google review excerpts, rotated under the CTAs. */
+  reviews?: Review[];
+  /** Show 5 filled stars before the eyebrow. */
+  eyebrowStars?: boolean;
+  titleLine1: string;
+  titleLine2: string;
+  support?: string;
+  primary: Cta;
+  phone: Cta;
+  /** One low-friction alternative, shown as a text link under the buttons. */
+  secondaryLink?: { label: string; href: string; icon?: IconName };
+  /** Short credential line under the buttons. */
+  proof?: string[];
+  /** Optional background photo (client photo). Falls back to a branded dark backdrop. */
+  image?: string;
+  /** Optional narrower crop for phones. */
+  imageSm?: string;
+}
+
+const { eyebrow, googleBadge, reviews = [], eyebrowStars = false, titleLine1, titleLine2, support, primary, phone, secondaryLink, proof = [], image, imageSm } = Astro.props;
+---
+
+<section class="hero" style={image ? `--hero-img: url('${image}'); --hero-img-sm: url('${imageSm ?? image}')` : undefined} data-has-image={image ? '' : undefined}>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    {googleBadge ? (
+      <a class="g-badge" href={googleBadge.href} target="_blank" rel="noopener">
+        <GoogleG size={20} />
+        {googleBadge.rating && googleBadge.count && <strong class="g-num">{googleBadge.rating}</strong>}
+        <span class="g-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} fill />)}</span>
+        <span class="g-text">
+          {googleBadge.rating && googleBadge.count
+            ? <>{googleBadge.count} Google reviews</>
+            : <>5-star Google reviews</>}
+        </span>
+        <Icon name="chevronRight" size={16} />
+      </a>
+    ) : eyebrow && (
+      <p class="eyebrow">
+        {eyebrowStars && (
+          <span class="eyebrow-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={14} fill />)}</span>
+        )}
+        {eyebrow}
+      </p>
+    )}
+
+    <h1>
+      <span class="l1">{titleLine1}</span>
+      <span class="l2"><span class="hl">{titleLine2}</span></span>
+    </h1>
+
+    {support && <p class="support">{support}</p>}
+
+    <div class="ctas">
+      <a class="cta primary" href={primary.href}>
+        <Icon name={primary.icon} size={20} /> {primary.label} <Icon name="arrowRight" size={18} />
+      </a>
+      <a class="cta phone" href={phone.href}>
+        <Icon name={phone.icon} size={20} /> {phone.label}
+      </a>
+    </div>
+
+    {secondaryLink && (
+      <a class="alt" href={secondaryLink.href}>
+        {secondaryLink.icon && <Icon name={secondaryLink.icon} size={18} />}
+        {secondaryLink.label}
+        <Icon name="chevronRight" size={16} />
+      </a>
+    )}
+
+    {reviews.length > 0 && (
+      <figure class="g-review" data-rotator>
+        <div class="g-slides">
+          {reviews.map((r, i) => (
+            <div class="g-slide" data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+              <blockquote>“{r.text}”</blockquote>
+              <figcaption>
+                <span class="g-stars sm" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={14} fill />)}</span>
+                <span class="g-name">{r.name}</span>
+                <a class="g-src" href={r.href} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1}><GoogleG size={14} /> Posted on Google</a>
+              </figcaption>
+            </div>
+          ))}
+        </div>
+      </figure>
+    )}
+
+    {proof.length > 0 && (
+      <ul class="proof" role="list">
+        {proof.map((p) => <li><Icon name="shield" size={14} /> {p}</li>)}
+      </ul>
+    )}
+  </div>
+</section>
+
+<script>
+  // Rotate hero review excerpts. Pauses on hover/focus; no auto-rotation for reduced-motion users.
+  document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.g-slide')];
+    if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    let paused = false;
+    root.addEventListener('mouseenter', () => (paused = true));
+    root.addEventListener('mouseleave', () => (paused = false));
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    const show = (n: number) => {
+      slides.forEach((s, k) => {
+        const on = k === n;
+        s.toggleAttribute('data-active', on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        s.querySelector('a')?.setAttribute('tabindex', on ? '0' : '-1');
+      });
+    };
+    setInterval(() => { if (!paused && !document.hidden) { i = (i + 1) % slides.length; show(i); } }, 6000);
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: var(--color-ink);
+    padding-block: 112px 104px;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Branded backdrop: grid texture + blue glows. A client photo layers underneath the overlay when provided. */
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+      radial-gradient(60% 55% at 85% 100%, rgba(16, 164, 252, 0.32), transparent 70%),
+      radial-gradient(45% 50% at 10% 0%, rgba(0, 117, 253, 0.22), transparent 70%),
+      linear-gradient(180deg, #0a1220 0%, var(--color-ink) 100%);
+  }
+  .hero[data-has-image] .hero-bg {
+    background:
+      radial-gradient(55% 60% at 50% 45%, rgba(6, 8, 11, 0.55), transparent 75%),
+      linear-gradient(180deg, rgba(6, 8, 11, 0.6) 0%, rgba(6, 8, 11, 0.5) 45%, rgba(6, 8, 11, 0.92) 100%),
+      var(--hero-img) center 55% / cover no-repeat;
+  }
+  @media (max-width: 700px) {
+    .hero[data-has-image] .hero-bg {
+      background:
+        linear-gradient(180deg, rgba(6, 8, 11, 0.62) 0%, rgba(6, 8, 11, 0.6) 50%, rgba(6, 8, 11, 0.94) 100%),
+        var(--hero-img-sm) center top / cover no-repeat;
+    }
+  }
+
+  .hero-inner { display: flex; flex-direction: column; align-items: center; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 0 0 24px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-on-dark);
+    text-wrap: balance;
+  }
+  .eyebrow-stars { display: inline-flex; gap: 3px; color: var(--color-primary); }
+
+  h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    max-width: 1040px;
+    text-wrap: balance;
+  }
+  h1 span { display: block; }
+  .hl {
+    display: inline !important;
+    background: linear-gradient(transparent 68%, var(--mm-blue) 68%, var(--mm-blue) 90%, transparent 90%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 4px;
+  }
+
+  .support {
+    max-width: 640px;
+    margin: 28px 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: #d3dae3;
+    text-wrap: balance;
+  }
+
+  .ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; justify-content: center; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    min-height: 64px;
+    padding: 0 32px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.125rem;
+    text-decoration: none;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .cta:hover { filter: brightness(1.08); }
+  .cta:active { transform: translateY(1px); }
+  .cta.primary { background: var(--color-primary); color: var(--color-primary-fg); box-shadow: 0 12px 32px rgba(16, 164, 252, 0.3); }
+  .cta.primary :global(svg:last-child) { transition: transform 0.15s ease; }
+  .cta.primary:hover :global(svg:last-child) { transform: translateX(3px); }
+  .cta.phone { background: #fff; color: var(--color-ink); }
+  .cta.phone :global(svg) { color: var(--color-primary-strong); }
+
+  .alt {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 22px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-accent-on-dark);
+    text-decoration: underline;
+    text-decoration-color: rgba(127, 208, 255, 0.4);
+    text-underline-offset: 4px;
+  }
+  .alt:hover { color: #fff; text-decoration-color: #fff; }
+
+  /* Google review badge (replaces the eyebrow) */
+  .g-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 0 0 28px;
+    padding: 10px 16px 10px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 30px -12px rgba(16, 164, 252, 0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .g-badge:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -12px rgba(16, 164, 252, 0.75); }
+  .g-badge > :global(svg:last-child) { color: var(--color-fg-muted); }
+  .g-num { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 800; }
+  .g-stars { display: inline-flex; gap: 2px; color: #fbbc04; }
+  .g-text { white-space: nowrap; }
+
+  /* Rotating Google review excerpt under the CTAs */
+  .g-review { margin: 36px 0 0; max-width: 680px; width: 100%; }
+  .g-slides { display: grid; }
+  .g-slide {
+    grid-area: 1 / 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s;
+  }
+  .g-slide[data-active] { opacity: 1; visibility: visible; }
+  .g-slide blockquote {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .g-slide figcaption {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px 12px; margin-top: 12px;
+    font-size: 0.875rem; color: var(--color-ink-fg-muted);
+  }
+  .g-name { font-weight: 700; color: #d3dae3; }
+  .g-src { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-fg-muted); text-decoration: none; }
+  .g-src:hover { color: #fff; text-decoration: underline; }
+
+  .proof {
+    list-style: none;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 28px;
+    margin: 44px 0 0;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--color-ink-border);
+    max-width: 820px;
+    width: 100%;
+  }
+  .proof li {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-fg-muted);
+  }
+  .proof :global(svg) { color: var(--color-accent-on-dark); }
+
+  @media (max-width: 700px) {
+    .hero { padding-block: 64px 64px; }
+    .eyebrow { letter-spacing: 0.12em; font-size: 0.6875rem; flex-wrap: wrap; justify-content: center; }
+    .support { font-size: 1.0625rem; }
+    .ctas { flex-direction: column; width: 100%; max-width: 440px; margin-top: 32px; }
+    .cta { justify-content: center; min-height: 58px; font-size: 1.0625rem; }
+    .proof { gap: 10px 18px; margin-top: 36px; }
+    .alt { display: block; max-width: 340px; text-wrap: balance; }
+    .g-badge { gap: 8px; padding: 9px 14px 9px 12px; font-size: 0.875rem; margin-bottom: 22px; }
+    .g-review { margin-top: 28px; }
+    .g-slide blockquote { font-size: 1rem; }
+    .alt :global(svg) { display: none; }
+  }
+</style>

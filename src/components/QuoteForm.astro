@@ -1,0 +1,171 @@
+---
+/**
+ * Lead form for /free-quote/, /video-quote/ and /contact/.
+ * kind="quote": move details → /thank-you/. kind="video": same details, then we
+ * follow up with where to send the walkthrough video → /thank-you/?type=video.
+ * Live mode posts JSON to LEAD_WEBHOOK (src/scripts/lead.ts). Preview mode
+ * (FORMS_LIVE = false) shows a notice instead and sends nothing.
+ */
+import Icon from './Icon.astro';
+import { FORMS_LIVE, LEAD_WEBHOOK, site } from '../data/business';
+
+interface Props {
+  kind?: 'quote' | 'video';
+  /** Pre-selects the move type (service pages). */
+  preselect?: string;
+  id?: string;
+}
+const { kind = 'quote', preselect, id = `${kind}-form` } = Astro.props;
+
+const moveTypes = [
+  'House / residential',
+  'Apartment / condo',
+  'Commercial / office',
+  'Private estate',
+  'Long distance (Texas)',
+  'Packing only',
+  'Storage',
+  'Loading / unloading only',
+  'Logistics / delivery',
+  'Other',
+];
+const success = kind === 'video' ? '/thank-you/?type=video' : '/thank-you/';
+const submitLabel = kind === 'video' ? 'Start My Video Quote' : 'Get My Free Quote';
+---
+
+<form
+  class="qf"
+  id={id}
+  method="post"
+  action={success}
+  data-demo={FORMS_LIVE ? undefined : ''}
+  data-lead={FORMS_LIVE ? '' : undefined}
+  data-endpoint={LEAD_WEBHOOK}
+  data-success={success}
+  data-form-name={kind === 'video' ? 'Video quote' : 'Quote form'}
+>
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-website`}>Website</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="grid">
+    <div class="f full">
+      <label for={`${id}-name`}>Full name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="f">
+      <label for={`${id}-phone`}>{kind === 'video' ? 'Mobile phone' : 'Phone'}</label>
+      <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+    </div>
+    <div class="f">
+      <label for={`${id}-email`}>Email</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="f">
+      <label for={`${id}-from`}>Moving from <span class="hint">(city or ZIP)</span></label>
+      <input id={`${id}-from`} name="from" type="text" autocomplete="postal-code" required />
+    </div>
+    <div class="f">
+      <label for={`${id}-to`}>Moving to <span class="hint">(city or ZIP)</span></label>
+      <input id={`${id}-to`} name="to" type="text" required />
+    </div>
+    <div class="f">
+      <label for={`${id}-date`}>Move date <span class="hint">(optional)</span></label>
+      <input id={`${id}-date`} name="move_date" type="date" />
+    </div>
+    <div class="f">
+      <label for={`${id}-type`}>Type of move</label>
+      <div class="select">
+        <select id={`${id}-type`} name="move_type" required>
+          <option value="" disabled selected={!preselect}>Choose one</option>
+          {moveTypes.map((o) => <option selected={o === preselect}>{o}</option>)}
+        </select>
+      </div>
+    </div>
+    {kind === 'quote' && (
+      <div class="f full">
+        <label for={`${id}-notes`}>Anything we should know? <span class="hint">(optional)</span></label>
+        <textarea id={`${id}-notes`} name="notes" rows="3"></textarea>
+      </div>
+    )}
+  </div>
+  <input type="hidden" name="source" value={kind === 'video' ? 'video-quote' : 'quote-form'} />
+
+  <div class="actions">
+    <button class="submit" type="submit">{submitLabel} <Icon name="arrowRight" size={18} /></button>
+    <a class="call" href={site.phone.href}><Icon name="phone" size={18} /> Or call {site.phone.label}</a>
+  </div>
+  <p class="consent">No obligation. We only use your details to prepare your quote.</p>
+
+  <p class="note demo-note" role="status" hidden>
+    Thanks! This preview site's form isn't connected yet, so nothing was sent. Please call
+    <a href={site.phone.href}>{site.phone.label}</a> for your quote.
+  </p>
+  <p class="note lead-error" role="alert" hidden>
+    Sorry, that didn't go through. Please try again, or call <a href={site.phone.href}>{site.phone.label}</a>.
+  </p>
+</form>
+
+<script>
+  import { wireLeadForms } from '../scripts/lead';
+  wireLeadForms();
+  document.querySelectorAll<HTMLFormElement>('form[data-demo]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const note = form.querySelector<HTMLElement>('.demo-note');
+      if (note) { note.hidden = false; note.focus?.(); }
+    });
+  });
+</script>
+
+<style>
+  .qf { position: relative; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .f.full { grid-column: 1 / -1; }
+  label { font-size: 0.8125rem; font-weight: 700; color: var(--color-heading); }
+  .hint { font-weight: 500; color: var(--color-fg-muted); }
+  input, select, textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid #c9d0d8;
+    background: #fff;
+    color: var(--color-fg);
+    font: 500 1rem/1.4 var(--font-body);
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 1px; border-color: var(--color-primary-strong); }
+  .select { position: relative; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; }
+  select:invalid { color: var(--color-fg-muted); }
+  .select::after {
+    content: ''; position: absolute; right: 16px; top: 50%;
+    width: 8px; height: 8px; margin-top: -6px;
+    border-right: 2px solid var(--color-primary-strong); border-bottom: 2px solid var(--color-primary-strong);
+    transform: rotate(45deg); pointer-events: none;
+  }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
+  .submit {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 58px; padding: 0 30px;
+    border: 0;
+    background: var(--color-primary); color: var(--color-primary-fg);
+    font: 800 1.0625rem/1 var(--font-heading);
+    cursor: pointer;
+  }
+  .submit:hover { filter: brightness(1.06); }
+  .submit:disabled { opacity: 0.6; cursor: wait; }
+  .call { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-primary-strong); text-decoration: none; }
+  .call:hover { text-decoration: underline; }
+  .consent { margin: 14px 0 0; font-size: 0.8125rem; color: var(--color-fg-muted); }
+  .note { margin: 16px 0 0; padding: 12px 14px; background: #e8f5fe; border-left: 4px solid var(--color-primary-strong); font-size: 0.9375rem; font-weight: 600; }
+  .note a { color: inherit; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .submit { width: 100%; justify-content: center; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .call { justify-content: center; }
+  }
+</style>

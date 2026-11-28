@@ -1,0 +1,101 @@
+---
+import Analytics from '../components/Analytics.astro';
+import SchemaGraph from '../components/SchemaGraph.astro';
+import type { PageSchema } from '../lib/schema';
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/montserrat';
+import '../styles/tokens.css';
+import '../styles/sections.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Overrides the canonical URL's path. Defaults to the current page's path. */
+  canonicalPath?: string;
+  /** Absolute URL to an image for Open Graph / Twitter Card previews. */
+  ogImage?: string;
+  /**
+   * JSON-LD for this page (see src/lib/schema.ts). Defaults to `home` on "/"
+   * and a plain `page` elsewhere — pass the real kind plus breadcrumbs/faqs.
+   */
+  schema?: PageSchema;
+  /** Thank-you pages, previews, etc. Adds noindex and skips JSON-LD. */
+  noindex?: boolean;
+}
+
+const { title, description = '', canonicalPath, ogImage, schema, noindex = false } = Astro.props;
+const pageSchema: PageSchema = schema ?? { kind: Astro.url.pathname === '/' ? 'home' : 'page' };
+
+const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
+const resolvedOgImage = ogImage ? new URL(ogImage, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Analytics />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonicalURL} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <SchemaGraph page={pageSchema} title={title} description={description} />}
+  </head>
+  <body>
+    <slot name="header" />
+    <main>
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .container {
+    max-width: calc(var(--container-max) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>

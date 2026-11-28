@@ -1,0 +1,179 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import Reviews from '../../components/Reviews.astro';
+import Faq from '../../components/Faq.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import PhotoCta from '../../components/PhotoCta.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/business';
+import { processSteps } from '../../data/process';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((s) => ({ params: { slug: s.data.slug }, props: { entry: s, all: services } }));
+}
+
+interface Props { entry: CollectionEntry<'services'>; all: CollectionEntry<'services'>[] }
+const { entry, all } = Astro.props;
+const s = entry.data;
+const crumbs = [
+  { label: 'Home', path: '/' },
+  { label: 'Services', path: '/services/' },
+  { label: s.title, path: `/services/${s.slug}/` },
+];
+const towns = (await getCollection('towns')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const related = all.filter((x) => x.data.slug !== s.slug).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const preselect: Record<string, string> = {
+  'residential-moving': 'House / residential',
+  'commercial-moving': 'Commercial / office',
+  'private-estate-moving': 'Private estate',
+  'long-distance-moving': 'Long distance (Texas)',
+  packing: 'Packing only',
+  storage: 'Storage',
+  'loading-unloading': 'Loading / unloading only',
+  'logistics-delivery': 'Logistics / delivery',
+};
+---
+
+<SiteLayout
+  title={s.seoTitle}
+  description={s.seoDescription}
+  schema={{ kind: 'service', breadcrumbs: crumbs, faqs: s.faqs, service: { name: s.title, description: s.summary, serviceType: s.title } }}
+>
+  <PageHero crumbs={crumbs} eyebrow={s.title} title={s.h1} intro={s.intro} />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <SectionHeader eyebrow="What's included" title={`What our ${s.title.toLowerCase()} covers`} />
+        <ul class="checks" role="list">
+          {s.includes.map((i) => <li><Icon name="check" size={18} /> {i}</li>)}
+        </ul>
+        <h3 class="sub">A good fit for</h3>
+        <ul class="fit" role="list">
+          {s.goodFor.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+      <aside class="quote-card" id="quote">
+        <p class="eyebrow-label">Free quote</p>
+        <h2 class="qc-title">Get your {s.title.toLowerCase()} quote</h2>
+        <p class="qc-text">Tell us about your move. We'll put the plan and price in writing.</p>
+        <QuoteForm id={`svc-${s.slug}`} preselect={preselect[s.slug]} />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container local">
+      <SectionHeader eyebrow={s.local.eyebrow} title={s.local.title} />
+      <div class="local-body">
+        {s.local.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Pricing" title={`What affects the cost of ${s.title.toLowerCase()}`} intro={s.pricing.intro} link={{ label: 'Get your quote', href: '#quote' }} />
+      <ul class="factors" role="list">
+        {s.pricing.factors.map((f, i) => (
+          <li><span class="fi">{String(i + 1).padStart(2, '0')}</span><h3>{f.title}</h3><p>{f.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="On the day" title="What to expect, step by step" />
+      <ol class="day">
+        {s.dayOf.map((d) => <li><strong>{d.title}</strong><span>{d.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Reviews eyebrow="Google reviews" title="What our customers say" limit={2} names={s.reviews} />
+  <ProcessSteps eyebrow="Systems Over Hustle™" title="Every job runs on five stages" steps={processSteps} compact={{ label: 'How our process works', href: '/about/#process' }} />
+  <Faq eyebrow={`${s.title} FAQ`} title="Common questions" items={s.faqs} link={{ label: 'All FAQs', href: '/faqs/' }} />
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="Related services" title="Often booked together" link={{ label: 'All services', href: '/services/' }} />
+      <ul class="related" role="list">
+        {related.map((r) => (
+          <li><a href={`/services/${r.data.slug}/`}><strong>{r.data.title}</strong><span>{r.data.short}</span><Icon name="chevronRight" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="Service areas" title={`${s.title} across Greater Houston`} link={{ label: 'All service areas', href: '/service-areas/' }} />
+      <ul class="towns" role="list">
+        {towns.map((t) => <li><a href={`/service-areas/${t.data.slug}/`}><Icon name="pin" size={14} /> {t.data.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <PhotoCta
+    eyebrow="One call. One plan."
+    title={`Ready to book your ${s.title.toLowerCase()}?`}
+    text="Tell us what's moving and when. We'll build the plan, put the quote in writing, and show up ready."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    secondary={{ label: 'Get a Free Quote', href: site.quoteHref }}
+    fine="Licensed · Bonded · Insured · 10303 Northwest Fwy Ste 536, Houston, TX 77092"
+  />
+</SiteLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items: start; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.0625rem; }
+  .checks :global(svg) { flex-shrink: 0; margin-top: 3px; color: var(--color-primary-strong); }
+  .sub { margin-top: var(--space-6); font-size: 1.25rem; color: var(--color-heading); }
+  .fit { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--color-fg-muted); }
+  .quote-card { position: sticky; top: calc(var(--header-h) + 24px); padding: 36px 32px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .qc-title { font-size: 1.75rem; font-weight: 800; color: var(--color-heading); }
+  .qc-text { margin: 10px 0 24px; color: var(--color-fg-muted); }
+  .local { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--space-7); align-items: start; }
+  .local :global(.sh) { border-top-color: var(--color-ink-border); }
+  .local-body p { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.75; color: #d3dae3 !important; }
+  .local-body p:last-child { margin-bottom: 0; }
+  .factors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .factors li { border-top: 2px solid var(--color-border); padding-top: 20px; }
+  .fi { font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem; color: var(--color-primary-strong); }
+  .factors h3 { margin-top: 10px; font-size: 1.125rem; color: var(--color-heading); }
+  .factors p { margin: 10px 0 0; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  .day { list-style: none; counter-reset: d; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .day li { counter-increment: d; position: relative; padding: 56px 20px 0 0; }
+  .day li::before {
+    content: counter(d); position: absolute; top: 0; left: 0;
+    display: grid; place-items: center; width: 36px; height: 36px;
+    background: var(--mm-navy); color: #fff; font: 800 1rem var(--font-heading);
+  }
+  .day li::after { content: ''; position: absolute; top: 17px; left: 44px; right: 8px; height: 2px; background: var(--color-border); }
+  .day li:last-child::after { display: none; }
+  .day strong { display: block; font-family: var(--font-heading); font-size: 1.0625rem; color: var(--color-heading); }
+  .day span { display: block; margin-top: 8px; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  @media (max-width: 1100px) { .factors { grid-template-columns: repeat(3, 1fr); } .day { grid-template-columns: 1fr; gap: 24px; } .day li { padding: 0 0 0 56px; } .day li::after { display: none; } }
+  @media (max-width: 900px) { .local { grid-template-columns: 1fr; gap: var(--space-3); } }
+  @media (max-width: 640px) { .factors { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .factors { grid-template-columns: 1fr; } }
+  .towns { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .towns a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; box-shadow: inset 0 0 0 1px var(--color-border); font-size: 0.9375rem; font-weight: 500; color: var(--color-fg); text-decoration: none; }
+  .towns a:hover { box-shadow: inset 0 0 0 2px var(--color-primary-strong); color: var(--color-primary-strong); }
+  .towns :global(svg) { color: var(--color-primary-strong); }
+  .related { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .related a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 20px; box-shadow: inset 0 0 0 1px var(--color-border); text-decoration: none; }
+  .related a:hover { box-shadow: inset 0 0 0 2px var(--color-primary-strong); }
+  .related strong { font-family: var(--font-heading); font-size: 1.125rem; color: var(--color-heading); }
+  .related span { font-size: 0.875rem; color: var(--color-fg-muted); flex: 1; }
+  .related :global(svg) { color: var(--color-primary-strong); }
+  @media (max-width: 1000px) { .split { grid-template-columns: 1fr; } .quote-card { position: static; } .related { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .related { grid-template-columns: 1fr; } .quote-card { padding: 28px 20px; } }
+</style>

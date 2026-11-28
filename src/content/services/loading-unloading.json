@@ -1,0 +1,111 @@
+{
+  "title": "Loading & Unloading",
+  "slug": "loading-unloading",
+  "order": 7,
+  "short": "Already have a truck, PODS, or container? Our crew handles the heavy lifting.",
+  "summary": "Rented a truck or a portable container? Our crew loads it tight and safe — or unloads it at the other end — so you only pay for the labor you need.",
+  "icon": "dolly",
+  "featured": true,
+  "seoTitle": "Loading & Unloading Help in Houston | Mighty Movers",
+  "seoDescription": "Rented a truck or PODS? Houston moving labor to load or unload your truck or container safely, so you only pay for the labor you need.",
+  "h1": "Truck & Container Loading and Unloading in Houston",
+  "intro": "Already rented a truck or a portable storage container? You do not need a full-service move to get professional help. Our crew loads it tight and safe, or unloads it at the other end, so you only pay for the labor you need.",
+  "includes": [
+    "Loading rental trucks and portable containers",
+    "Unloading at your new home or storage unit",
+    "Tight, balanced loads so nothing shifts in transit",
+    "Furniture protected while loading",
+    "Disassembly and reassembly of large furniture",
+    "Help at one end of the move or both"
+  ],
+  "goodFor": [
+    "Rental truck moves",
+    "PODS and other portable containers",
+    "DIY moves that need heavy lifting",
+    "Moves where you are driving yourself"
+  ],
+  "faqs": [
+    {
+      "question": "Do you provide the truck for loading-only service?",
+      "answer": "Loading and unloading service is labor only: you provide the rental truck or container, and our crew handles the lifting and loading. If you would rather not rent a truck, ask about a full-service move."
+    },
+    {
+      "question": "Can you load in Houston and unload somewhere else?",
+      "answer": "Yes, as long as both locations are in our service area. Tell us both addresses when you request your quote."
+    },
+    {
+      "question": "Do I need to be there while you load?",
+      "answer": "Yes, or have someone there who can answer questions and confirm what is going on the truck."
+    },
+    {
+      "question": "Can you unload a container that came from out of state?",
+      "answer": "Yes, as long as it is being unloaded in our service area. Tell us when it is scheduled to arrive."
+    },
+    {
+      "question": "Do you bring moving blankets and equipment?",
+      "answer": "Yes. The crew brings the pads and equipment needed to protect and load your furniture. If you would rather skip the rental truck entirely, ask about a full-service move."
+    }
+  ],
+  "reviews": [
+    "Bri Clay",
+    "Kodene"
+  ],
+  "local": {
+    "eyebrow": "Labor-only moves in Houston",
+    "title": "Help for rental trucks and portable containers",
+    "paragraphs": [
+      "Plenty of Houston moves start with a rental truck or a portable storage container. Renting your own can make sense — especially for a long trip — but the heavy lifting is still the hardest and riskiest part. That is where a loading crew helps.",
+      "A well-loaded truck or container is packed tight, heavy pieces low and secured, with nothing loose to shift on I-10 or the Grand Parkway. A badly loaded one means broken furniture at the other end. Our crew loads for the trip, not just to fill the space.",
+      "Before your container arrives, check where it can go. Many HOAs and master-planned communities have rules about containers in driveways or on the street, and apartment complexes often limit where trucks can park. A quick check saves a scramble on moving day.",
+      "You can book us at one end or both: loading in Houston and unloading at your new home if it is in our service area, or just unloading a container that arrived from somewhere else."
+    ]
+  },
+  "pricing": {
+    "intro": "Loading and unloading is labor only, so the quote is based on the work:",
+    "factors": [
+      {
+        "title": "How much is loading",
+        "text": "The amount of furniture and boxes sets the crew size and time."
+      },
+      {
+        "title": "Truck or container",
+        "text": "Loading a rental truck and loading a portable container are planned differently."
+      },
+      {
+        "title": "Access",
+        "text": "Stairs, elevators, and how close the truck or container can park all affect time."
+      },
+      {
+        "title": "One end or both",
+        "text": "Loading only, unloading only, or both are priced separately."
+      },
+      {
+        "title": "Disassembly",
+        "text": "Taking apart and reassembling large furniture adds time."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Check the space",
+      "text": "The crew looks at the truck or container and what is going in it."
+    },
+    {
+      "title": "Protect furniture",
+      "text": "Furniture is wrapped before it is loaded."
+    },
+    {
+      "title": "Load tight and balanced",
+      "text": "Heavy items go low and forward, and everything is secured so it does not shift."
+    },
+    {
+      "title": "Unload and place",
+      "text": "At the other end, everything is unloaded and placed in the right rooms."
+    },
+    {
+      "title": "Reassemble",
+      "text": "Beds and large pieces are put back together if needed."
+    }
+  ],
+  "image": "/images/services/loading-unloading.webp"
+}

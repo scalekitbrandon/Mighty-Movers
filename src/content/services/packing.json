@@ -1,0 +1,110 @@
+{
+  "title": "Packing & Protection",
+  "slug": "packing",
+  "order": 5,
+  "short": "Full or partial packing, with furniture and fragile items protected for the trip.",
+  "summary": "Full-service or partial packing. Fragile items, furniture, and electronics wrapped and protected — labeled by room so unpacking goes fast.",
+  "icon": "box",
+  "featured": false,
+  "seoTitle": "Packing Services in Houston, TX | Mighty Movers",
+  "seoDescription": "Full or partial packing in Houston. Fragile items, furniture & electronics wrapped and protected, with boxes labeled by room for faster unpacking.",
+  "h1": "Packing Services in Houston, TX",
+  "intro": "Packing is the slowest part of almost every move, and the part where most damage starts. Hand it off completely, or have us pack just the hard rooms, like the kitchen and fragile items. Everything is wrapped, protected, and labeled by room, so unpacking goes faster.",
+  "includes": [
+    "Full-service packing of the whole home",
+    "Partial packing of the hardest rooms, like kitchens and closets",
+    "Fragile items, glassware, and electronics wrapped individually",
+    "Furniture wrapped and protected",
+    "Boxes labeled by room",
+    "Optional unpacking at the new home"
+  ],
+  "goodFor": [
+    "Busy families and tight timelines",
+    "Kitchens, china, and fragile collections",
+    "Long-distance moves",
+    "Anyone who would rather not spend weekends packing"
+  ],
+  "faqs": [
+    {
+      "question": "Can you pack just part of my home?",
+      "answer": "Yes. Many customers have us pack only the hardest rooms, like the kitchen, fragile items, or a home office, and pack the rest themselves."
+    },
+    {
+      "question": "When do you pack, before or on moving day?",
+      "answer": "It depends on the size of the home. Smaller homes can often be packed the same day, while larger homes are usually packed a day or more ahead. Your written plan sets the schedule."
+    },
+    {
+      "question": "What should I pack myself?",
+      "answer": "Keep jewelry, important documents, medications, and anything irreplaceable with you. Many customers also pack personal items like clothes, and leave the kitchen and fragile items to us."
+    },
+    {
+      "question": "Do you unpack too?",
+      "answer": "Yes, unpacking is available. We can unpack the rooms you choose at the new home."
+    },
+    {
+      "question": "How should I prepare for packing day?",
+      "answer": "Set aside anything that is not moving or that you are carrying yourself, and point out fragile or high-value items when the crew arrives."
+    }
+  ],
+  "reviews": [
+    "Dionne Kiser",
+    "Lygacie Bourgeois"
+  ],
+  "local": {
+    "eyebrow": "Packing in Houston",
+    "title": "Packing for Houston's heat, humidity, and storms",
+    "paragraphs": [
+      "Houston's climate is hard on a move. Summer highs in the 90s, heavy humidity, and sudden afternoon storms mean belongings can sit in heat or get caught in rain between the door and the truck. Good packing protects against both.",
+      "Kitchens take the most time: dishes, glassware, and small appliances are wrapped one by one, and boxes are packed tight so nothing shifts. Electronics, framed art, and mirrors get their own protection, and furniture is wrapped before it ever leaves the room.",
+      "Every box is labeled with its room and contents. That matters more than people expect — it is the difference between unpacking a kitchen in one evening and searching for coffee cups for a week.",
+      "Packing also takes time to schedule. A small apartment can often be packed the same day as the move. A larger home is usually packed a day or more ahead, so moving day is just loading and unloading."
+    ]
+  },
+  "pricing": {
+    "intro": "Packing is quoted on how much there is to pack and how much protection it needs:",
+    "factors": [
+      {
+        "title": "How much is packed",
+        "text": "Full-home packing and packing a few rooms are priced differently. You choose what we pack."
+      },
+      {
+        "title": "Fragile items",
+        "text": "China, glassware, art, and electronics take more time and material to protect."
+      },
+      {
+        "title": "Size of the home",
+        "text": "More rooms and fuller closets mean more boxes and more packing time."
+      },
+      {
+        "title": "Timing",
+        "text": "Packing a day or more before the move, or the same day, is planned into the schedule."
+      },
+      {
+        "title": "Unpacking",
+        "text": "If you want help unpacking at the new home, it is added to the same written quote."
+      }
+    ]
+  },
+  "dayOf": [
+    {
+      "title": "Room-by-room plan",
+      "text": "We confirm which rooms and items we are packing, and anything you are packing yourself."
+    },
+    {
+      "title": "Protect fragile items",
+      "text": "Dishes, glassware, and electronics are wrapped individually and packed tight."
+    },
+    {
+      "title": "Wrap furniture",
+      "text": "Furniture is wrapped and padded before it leaves the room."
+    },
+    {
+      "title": "Label everything",
+      "text": "Every box is labeled with its room and contents for fast unpacking."
+    },
+    {
+      "title": "Unpack (optional)",
+      "text": "At the new home, we can unpack the rooms you choose and take away the packing material."
+    }
+  ]
+}

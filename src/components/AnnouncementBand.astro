@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  message: string;
+  cta: { label: string; href: string };
+}
+const { message, cta } = Astro.props;
+---
+
+<aside class="band" aria-label="Announcement">
+  <div class="container band-inner">
+    <p>{message}</p>
+    <a class="band-btn" href={cta.href}>{cta.label} <Icon name="arrowRight" size={16} /></a>
+  </div>
+</aside>
+
+<style>
+  .band { background: var(--color-primary); color: var(--color-primary-fg); }
+  .band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: 20px;
+  }
+  p {
+    margin: 0;
+    max-width: 920px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .band-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 22px;
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  @media (max-width: 800px) {
+    .band-inner { flex-direction: column; text-align: center; gap: var(--space-3); }
+  }
+</style>

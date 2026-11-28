@@ -1,0 +1,64 @@
+{
+  "name": "Richmond",
+  "county": "Fort Bend",
+  "region": "southwest",
+  "lat": 29.58,
+  "lon": -95.76,
+  "seoTitle": "Richmond, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Richmond, TX movers for historic downtown, Harvest Green, Pecan Grove and the Grand Parkway area. Licensed, bonded & insured, with written quotes.",
+  "h1": "Movers in Richmond, TX",
+  "intro": [
+    "Richmond is the Fort Bend County seat, a historic town on the Brazos River that now sits at the center of some of the fastest-growing communities southwest of Houston.",
+    "We move homes in Richmond's historic neighborhoods, in Pecan Grove, and in newer master-planned communities along the Grand Parkway."
+  ],
+  "local": {
+    "title": "What to know about moving in Richmond",
+    "paragraphs": [
+      "Historic downtown Richmond has older homes on smaller lots, close to the courthouse and the Brazos River. Older homes can mean narrow doorways and steep stairs, so we plan the path for large furniture ahead of time.",
+      "Newer communities like Harvest Green, along with established ones like Pecan Grove, have HOA rules and newer, wider streets. Check your HOA's rules on trucks and containers before moving day.",
+      "US-59 (I-69) and the Grand Parkway are the main routes into Richmond, and US-90A runs through town. Moves to Sugar Land, Rosenberg, and Fulshear are short drives."
+    ]
+  },
+  "areas": {
+    "label": "Richmond-area communities we serve",
+    "list": [
+      "Historic Downtown Richmond",
+      "Harvest Green",
+      "Pecan Grove",
+      "Long Meadow Farms",
+      "Rosenberg",
+      "Greatwood",
+      "Grand Parkway corridor",
+      "Brazos River area",
+      "US-90A corridor"
+    ]
+  },
+  "gettingThere": "Richmond is about 30 miles southwest of our office, by way of the Westpark Tollway or US-59 (I-69) and the Grand Parkway. It borders Rosenberg and Sugar Land.",
+  "popularServices": [
+    "residential-moving",
+    "packing",
+    "storage",
+    "long-distance-moving"
+  ],
+  "faqs": [
+    {
+      "question": "Do you move homes in historic downtown Richmond?",
+      "answer": "Yes. We plan for older floor plans, narrower doors, and steeper stairs, and protect the home as furniture comes through."
+    },
+    {
+      "question": "Do you move into Harvest Green?",
+      "answer": "Yes. Check with your HOA about truck parking and move-in rules, and share them with us when you book."
+    },
+    {
+      "question": "Do you serve Rosenberg too?",
+      "answer": "Yes. We serve Rosenberg, Richmond, and the rest of Fort Bend County."
+    }
+  ],
+  "nearby": [
+    "sugar-land",
+    "fulshear",
+    "missouri-city",
+    "cinco-ranch"
+  ],
+  "slug": "richmond"
+}

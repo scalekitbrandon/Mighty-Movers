@@ -1,0 +1,26 @@
+---
+/** BaseLayout + site chrome (header, phone bar, footer). Every page uses this. */
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileBar from '../components/StickyMobileBar.astro';
+import type { PageSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: PageSchema;
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { title, description, schema, noindex, ogImage = '/og-image.png' } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} schema={schema} noindex={noindex} ogImage={ogImage}>
+  <Header slot="header" />
+  <slot />
+  <Fragment slot="footer">
+    <Footer />
+    <StickyMobileBar />
+  </Fragment>
+</BaseLayout>

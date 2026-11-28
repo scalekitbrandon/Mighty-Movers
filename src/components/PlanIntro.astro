@@ -1,0 +1,77 @@
+---
+/** Home intro under the hero: why planning matters + what gets confirmed before moving day + recognition. */
+import Icon, { type IconName } from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { site } from '../data/business';
+
+const checks: { icon: IconName; t: string; d: string }[] = [
+  { icon: 'list', t: 'Inventory', d: 'What’s moving, room by room' },
+  { icon: 'building', t: 'Building access', d: 'Elevators, stairs, loading docks, parking' },
+  { icon: 'dolly', t: 'Furniture sizes', d: 'Pieces measured against doors and hallways' },
+  { icon: 'shield', t: 'Special handling', d: 'Fragile, heavy, and high-value items' },
+  { icon: 'calendar', t: 'Scheduling', d: 'Move date, arrival window, and timing limits' },
+  { icon: 'truck', t: 'Delivery details', d: 'Drop-off address, access, and placement' },
+];
+---
+
+<section class="section intro">
+  <div class="container split">
+    <div>
+      <SectionHeader bare eyebrow="Why planning matters" title="A good move is decided before moving day." />
+      <div class="prose">
+        <p>A move is more than hauling boxes. Your inventory, building access, furniture sizes, special-handling items, schedule, and delivery details all decide how much time, equipment, and crew the job needs. When we sort those out early, you make the decisions — not the clock on moving day.</p>
+        <p>Mighty Movers Logistics serves Houston and the surrounding area with residential and commercial moving, plus packing, storage, and logistics. Every job runs on <strong>Systems Over Hustle™</strong>: prepare before the work begins, make responsibilities clear, communicate changes, document the important details, and review the outcome.</p>
+        <p>The point is practical. Our crew gets accurate job information, you know exactly what’s included, and we both work from the same written plan.</p>
+      </div>
+    </div>
+
+    <aside class="card">
+      <h3 class="card-title">What we confirm before moving day</h3>
+      <ul class="checks" role="list">
+        {checks.map((c) => (
+          <li>
+            <span class="ico" aria-hidden="true"><Icon name={c.icon} size={18} /></span>
+            <span><strong>{c.t}</strong>{c.d}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+
+  <div class="container">
+    <ul class="awards" role="list">
+      <li>
+        <span class="a-ico" aria-hidden="true"><Icon name="award" size={22} /></span>
+        <span><strong>Best of 2026 Award Winner</strong>BusinessRate, powered by Google Reviews</span>
+      </li>
+      <li>
+        <span class="a-ico" aria-hidden="true"><Icon name="star" size={22} fill /></span>
+        <span><strong>{site.rating.award}</strong>{site.rating.source} · {site.rating.value} stars across {site.rating.count} reviews</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-7); align-items: start; }
+  .prose { margin-top: var(--space-5); }
+  .prose p { margin: 0 0 18px; font-size: 1.0625rem; line-height: 1.75; color: var(--color-fg-muted); max-width: 660px; }
+  .prose strong { color: var(--color-heading); }
+  .card { padding: 32px 28px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .card-title { font-size: 1.25rem; color: var(--color-heading); margin: 0 0 20px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; }
+  .checks .ico { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; background: var(--mm-navy); color: #fff; }
+  .checks span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: 0.875rem; color: var(--color-fg-muted); }
+  .checks strong { font-family: var(--font-heading); font-size: 1rem; color: var(--color-heading); }
+  .awards { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .awards li { display: flex; gap: 14px; align-items: center; padding: 20px 22px; box-shadow: inset 0 0 0 1px var(--color-border); }
+  .a-ico { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; background: var(--color-primary); color: var(--color-ink); }
+  .awards span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: 0.875rem; color: var(--color-fg-muted); }
+  .awards strong { font-family: var(--font-heading); font-size: 1.0625rem; color: var(--color-heading); }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 1fr; }
+    .awards { grid-template-columns: 1fr; }
+    .card { padding: 28px 20px; }
+  }
+</style>

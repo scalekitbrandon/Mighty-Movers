@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<SiteLayout title="Page Not Found | Mighty Movers" description="That page could not be found. Head back home or get a free moving quote from Mighty Movers Logistics." noindex>
+  <PageHero crumbs={[{ label: 'Home', path: '/' }, { label: 'Not found', path: '/404/' }]} eyebrow="404" title="This page moved out." intro="The page you're looking for isn't here. Head back home, or get started on your free quote." />
+</SiteLayout>

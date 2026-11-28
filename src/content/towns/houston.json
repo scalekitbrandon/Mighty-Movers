@@ -1,0 +1,76 @@
+{
+  "name": "Houston",
+  "county": "Harris",
+  "region": "inner",
+  "lat": 29.76,
+  "lon": -95.37,
+  "seoTitle": "Houston Movers | Top-Rated Moving Company | Mighty Movers",
+  "seoDescription": "Local Houston movers based on the Northwest Freeway. Homes, high-rises and offices across the city, planned in writing. Licensed, bonded & insured.",
+  "h1": "Houston Movers for Every Part of the City",
+  "intro": [
+    "Houston is our home base. Our office sits on the Northwest Freeway near Oak Forest and Garden Oaks, and our crews work every part of the city — from Heights bungalows and Montrose townhomes to high-rise condos in Uptown, Downtown, and the Medical Center.",
+    "A Houston move is rarely simple. The city covers more than 600 square miles, traffic on the Loop and the freeways shapes every schedule, and buildings, HOAs, and weather all have a say. We plan for all of it before moving day."
+  ],
+  "local": {
+    "title": "Moving inside Houston: what to plan for",
+    "paragraphs": [
+      "Inside the 610 Loop, many streets are narrow and lined with parked cars, and older homes in the Heights, Montrose, and the Museum District often have tight staircases and small doorways. We look at the street and the entry during your quote, so the crew and truck size fit the house.",
+      "High-rises in Uptown, Downtown, the Medical Center, and along Memorial Park usually require an elevator reservation, a loading-dock time, and a certificate of insurance. Some only allow moves on weekdays or within set hours. Share the building name early and we will plan around its rules.",
+      "Outside the Loop — Spring Branch, Westchase, Meyerland, Alief, Clear Lake, and the north side — homes are often larger single-story or two-story houses with driveways, which makes for faster loading but longer drives between neighborhoods. Timing the drive around rush hour on I-10, I-45, US-59, and US-290 keeps the day on schedule."
+    ]
+  },
+  "areas": {
+    "label": "Houston neighborhoods we move every week",
+    "list": [
+      "The Heights",
+      "Oak Forest",
+      "Garden Oaks",
+      "Timbergrove",
+      "Montrose",
+      "River Oaks",
+      "Midtown",
+      "Downtown",
+      "EaDo",
+      "Museum District",
+      "Rice Village",
+      "Upper Kirby",
+      "Galleria / Uptown",
+      "Memorial",
+      "Spring Branch",
+      "Westchase",
+      "Energy Corridor",
+      "Meyerland",
+      "Clear Lake",
+      "Medical Center"
+    ]
+  },
+  "gettingThere": "Our office at 10303 Northwest Fwy is inside Beltway 8 on US-290, a few minutes from the 610 Loop. That puts the Heights, Oak Forest, Garden Oaks, and Spring Branch right next door, and most of the city within a short drive — so our crews start the day close to your home.",
+  "popularServices": [
+    "residential-moving",
+    "commercial-moving",
+    "packing",
+    "storage"
+  ],
+  "faqs": [
+    {
+      "question": "Do you move high-rise apartments and condos in Houston?",
+      "answer": "Yes. We move residents in high-rises across Uptown, Downtown, the Medical Center, and Midtown. Tell us your building when you request a quote so we can plan the elevator reservation, loading dock, and any insurance certificate the building requires."
+    },
+    {
+      "question": "How do you handle narrow streets inside the Loop?",
+      "answer": "We check the street and parking at your home during the quote. In tight neighborhoods we plan truck placement ahead of time and allow for a longer carry from the truck to the door."
+    },
+    {
+      "question": "Are you a local Houston company?",
+      "answer": "Yes. Mighty Movers Logistics is based at 10303 Northwest Fwy Ste 536 in Houston, and our crews work across the city and its suburbs every day."
+    }
+  ],
+  "nearby": [
+    "jersey-village",
+    "memorial-villages",
+    "bellaire",
+    "west-university-place",
+    "pasadena"
+  ],
+  "slug": "houston"
+}

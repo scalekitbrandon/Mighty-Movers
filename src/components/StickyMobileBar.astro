@@ -1,0 +1,39 @@
+---
+/** Phone-only bottom bar: Call + Free Quote, always one thumb away. */
+import Icon from './Icon.astro';
+import { site } from '../data/business';
+const quoteHref = Astro.url.pathname === '/' ? '#quote' : site.quoteHref;
+---
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="m call" href={site.phone.href}><Icon name="phone" size={18} /> Call Now</a>
+  <a class="m quote" href={quoteHref}><Icon name="clipboard" size={18} /> Free Quote</a>
+</div>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 760px) {
+    .mbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--color-ink);
+      box-shadow: 0 -8px 24px rgba(4, 17, 31, 0.25);
+    }
+    .m {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 58px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .call { background: #fff; color: var(--color-ink); }
+    .call :global(svg) { color: var(--color-primary-strong); }
+    .quote { background: var(--color-primary); color: var(--color-primary-fg); }
+    :global(body) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  }
+</style>

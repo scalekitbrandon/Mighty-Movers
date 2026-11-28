@@ -1,0 +1,65 @@
+{
+  "name": "Kingwood",
+  "county": "Harris & Montgomery",
+  "region": "northeast",
+  "lat": 30.05,
+  "lon": -95.19,
+  "seoTitle": "Kingwood, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Kingwood movers for every village in the Livable Forest, from Kings Forest to Kings Manor. Licensed, bonded & insured, with written quotes.",
+  "h1": "Movers in Kingwood, TX",
+  "intro": [
+    "Kingwood calls itself the Livable Forest — a planned community of villages under a thick tree canopy on the northeast edge of Houston, along Lake Houston.",
+    "Kingwood has been part of the City of Houston since 1996, but it still feels like its own town, with its own villages, greenbelt trails, and community associations."
+  ],
+  "local": {
+    "title": "What to know about moving in Kingwood",
+    "paragraphs": [
+      "Kingwood's tree canopy is beautiful and also the biggest moving-day factor: low branches, winding streets, and wooded lots can limit where a truck parks. We look at your street during the quote and plan truck placement ahead of time.",
+      "Each Kingwood village has its own community association, and many have rules on trucks, containers, and parking. Check with your village association before moving day.",
+      "Homes near Lake Houston and the San Jacinto River can be on lower ground, so we keep an eye on heavy rain in the forecast. Kingwood Drive and Northpark Drive are the main routes out to US-59 (I-69)."
+    ]
+  },
+  "areas": {
+    "label": "Kingwood villages we serve",
+    "list": [
+      "Kings Forest",
+      "Elm Grove",
+      "Woodland Hills",
+      "Trailwood",
+      "Forest Cove",
+      "Bear Branch",
+      "Mills Branch",
+      "Kings Point",
+      "Kingwood Lakes",
+      "Kings Manor"
+    ]
+  },
+  "gettingThere": "Kingwood is about 30 miles from our office on the far northeast side, reached by US-59 (I-69) or the Hardy Toll Road and Beltway 8. It borders Humble, Atascocita, and Porter.",
+  "popularServices": [
+    "residential-moving",
+    "packing",
+    "private-estate-moving",
+    "long-distance-moving"
+  ],
+  "faqs": [
+    {
+      "question": "Can a moving truck get down my wooded Kingwood street?",
+      "answer": "Usually, yes. We check your street and driveway during the quote and plan truck placement and the carry to your door around the trees."
+    },
+    {
+      "question": "Do I need permission from my village association to move?",
+      "answer": "Some villages have rules on trucks, containers, and parking. Check with your association and share any rules with us when you book."
+    },
+    {
+      "question": "Do you move homes near Lake Houston?",
+      "answer": "Yes. We move homes around Lake Houston in Kingwood, Atascocita, and Humble, and we watch the weather closely around heavy rain."
+    }
+  ],
+  "nearby": [
+    "humble",
+    "atascocita",
+    "the-woodlands",
+    "spring"
+  ],
+  "slug": "kingwood"
+}

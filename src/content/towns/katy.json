@@ -1,0 +1,65 @@
+{
+  "name": "Katy",
+  "county": "Harris, Fort Bend & Waller",
+  "region": "west",
+  "lat": 29.79,
+  "lon": -95.82,
+  "seoTitle": "Katy, TX Movers | Mighty Movers Logistics",
+  "seoDescription": "Katy, TX movers for homes across Katy ISD, Old Town Katy and the I-10 corridor. Licensed, bonded & insured local movers with written quotes.",
+  "h1": "Movers in Katy, TX",
+  "intro": [
+    "Katy has grown from a small rice-farming town into one of the biggest suburbs on the west side of Houston, and its neighborhoods now stretch across Harris, Fort Bend, and Waller counties.",
+    "We move families into and out of Katy every week — from Old Town Katy homes to newer subdivisions along the Grand Parkway — with the plan and the quote in writing first."
+  ],
+  "local": {
+    "title": "What to know about moving in Katy",
+    "paragraphs": [
+      "Katy sits right on I-10, which is the fastest way in and out — and also the busiest. We schedule around rush hour on the Katy Freeway so your crew is not losing an hour in traffic between homes.",
+      "Many Katy moves are into newer homes in large subdivisions with HOAs. New-build homes can come with move-in rules from the builder or HOA, so check whether your community has restrictions on truck parking or move-in times.",
+      "Old Town Katy is different: older homes, smaller lots, and tighter streets around the historic downtown. A smaller truck or a planned carry from the street can make a big difference there."
+    ]
+  },
+  "areas": {
+    "label": "Katy-area neighborhoods we serve",
+    "list": [
+      "Old Town Katy",
+      "Cinco Ranch",
+      "Firethorne",
+      "Elyson",
+      "Cane Island",
+      "Grand Lakes",
+      "Seven Meadows",
+      "Pine Mill Ranch",
+      "Kelliwood",
+      "Nottingham Country"
+    ]
+  },
+  "gettingThere": "Katy is about 30 miles west of our office. Our crews typically take US-290 to the Grand Parkway or cut down Beltway 8 to I-10, depending on traffic and which side of Katy you are on.",
+  "popularServices": [
+    "residential-moving",
+    "long-distance-moving",
+    "packing",
+    "loading-unloading"
+  ],
+  "faqs": [
+    {
+      "question": "Do you move into new-build homes in Katy?",
+      "answer": "Yes. New construction is common across Katy. Check with your builder or HOA about move-in rules, and we will protect new floors and doorways as part of the move."
+    },
+    {
+      "question": "Which county is my Katy address in?",
+      "answer": "Katy spans Harris, Fort Bend, and Waller counties, depending on where you live. It does not change your move with us, but it matters for things like vehicle registration after you settle in."
+    },
+    {
+      "question": "Can you load a PODS container at my Katy home?",
+      "answer": "Yes. Our loading and unloading service covers portable containers and rental trucks. Check your HOA rules on container placement before it is delivered."
+    }
+  ],
+  "nearby": [
+    "cinco-ranch",
+    "fulshear",
+    "cypress",
+    "memorial-villages"
+  ],
+  "slug": "katy"
+}

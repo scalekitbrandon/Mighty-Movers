@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import CoverageMap from '../../components/CoverageMap.astro';
+import PhotoCta from '../../components/PhotoCta.astro';
+import Icon from '../../components/Icon.astro';
+import areas from '../../data/service-areas.json';
+import { site } from '../../data/business';
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const towns = await getCollection('towns');
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Service Areas', path: '/service-areas/' }];
+
+const regions = [
+  { id: 'inner', name: 'Houston & close-in cities', text: 'Inside and around the 610 Loop: high-rises, historic bungalows, and the small cities of Bellaire and West University Place. Tight streets and building rules make planning matter most here.' },
+  { id: 'northwest', name: 'Northwest', text: 'Our home turf along US-290 — Jersey Village, Cypress, and Tomball — from established neighborhoods to fast-growing master-planned communities and acreage.' },
+  { id: 'west', name: 'West & Katy', text: 'The I-10 corridor and beyond: the Memorial Villages, Katy, Cinco Ranch, and Fulshear, where new construction and HOA rules shape many moves.' },
+  { id: 'north', name: 'North', text: 'Up I-45 and the Hardy Toll Road to Spring, The Woodlands, and Conroe — wooded villages, deed-restricted communities, and Lake Conroe homes.' },
+  { id: 'northeast', name: 'Northeast & Lake Houston', text: 'Humble, Kingwood, and Atascocita around Lake Houston and Bush Intercontinental, from the Livable Forest to lakefront subdivisions.' },
+  { id: 'southwest', name: 'Southwest & Fort Bend', text: 'Sugar Land, Missouri City, and Richmond in Fort Bend County — master-planned communities, historic downtowns, and the Grand Parkway corridor.' },
+  { id: 'south', name: 'South', text: 'Pearland and the SH 288 corridor, a short drive from the Texas Medical Center.' },
+  { id: 'east', name: 'East & Ship Channel', text: 'Pasadena, Deer Park, and the east side along SH 225 — homes, offices, and businesses near the Ship Channel.' },
+] as const;
+const byRegion = (id: string) => towns.filter((t) => t.data.region === id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const hoods = areas.houstonNeighborhoods;
+const hoodGroups: [string, string[]][] = [
+  ['Near our office', hoods.nearOffice],
+  ['Inner Loop', hoods.innerLoop],
+  ['West & Southwest', hoods.westAndSouthwest],
+  ['North & East', hoods.northAndEast],
+  ['Southeast', hoods.southeast],
+];
+---
+
+<SiteLayout
+  title="Houston Moving Company Service Areas | Mighty Movers"
+  description="Mighty Movers serves Houston and 100+ nearby towns, from Katy and Cypress to The Woodlands, Sugar Land and Pearland, plus long-distance moves in Texas."
+  schema={{ kind: 'hub', breadcrumbs: crumbs, items: towns.map((t) => ({ name: `Movers in ${t.data.name}`, path: `/service-areas/${t.data.slug}/` })) }}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Service areas"
+    title="Moving Services Across Greater Houston"
+    intro="Based on the Northwest Freeway, our crews cover Houston, its suburbs, and the surrounding counties every day — and run long-distance moves anywhere in Texas."
+  />
+
+  <CoverageMap eyebrow="Coverage" title="From the Heights to the Grand Parkway." text="These are the communities we serve most. Don't see your town? We likely cover it — call or request a quote." baseLabel="Based in Northwest Houston" />
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="By region" title="Find movers near you" />
+      <div class="regions">
+        {regions.map((r) => (
+          <div class="region" id={r.id}>
+            <h2>{r.name}</h2>
+            <p>{r.text}</p>
+            <ul role="list">
+              {byRegion(r.id).map((t) => (
+                <li><a href={`/service-areas/${t.data.slug}/`}><Icon name="pin" size={16} /> Movers in {t.data.name}<Icon name="chevronRight" size={16} /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="Houston" title="Houston neighborhoods we serve" intro="From our office near Oak Forest and Garden Oaks, we move homes and businesses in every part of the city." link={{ label: 'Houston movers', href: '/service-areas/houston/' }} />
+      <div class="hoods">
+        {hoodGroups.map(([label, list]) => (
+          <div><h3>{label}</h3><ul role="list">{list.map((h) => <li>{h}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule">
+    <div class="container">
+      <SectionHeader eyebrow="Also serving" title="More Greater Houston communities" />
+      <ul class="chips" role="list">
+        {areas.tier2.map((t) => <li id={slug(t.name)}>{t.name}</li>)}
+      </ul>
+      <h3 class="county-h">Surrounding counties</h3>
+      <div class="counties">
+        {Object.entries(areas.tier3).map(([county, list]) => (
+          <div><h4>{county} County</h4><p>{(list as string[]).join(' · ')}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PhotoCta
+    eyebrow="Anywhere in Greater Houston"
+    title="Moving in or around Houston?"
+    text="Tell us where you're moving from and to. We'll confirm coverage and put your quote in writing."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    secondary={{ label: 'Get a Free Quote', href: site.quoteHref }}
+    fine="Long-distance moves anywhere in Texas · Licensed · Bonded · Insured"
+  />
+</SiteLayout>
+
+<style>
+  .regions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 28px; }
+  .region { border-top: 2px solid var(--color-border); padding-top: 20px; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .region h2 { font-size: 1.25rem; color: var(--color-heading); }
+  .region p { margin: 10px 0 14px; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  .region ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .region a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; background: var(--color-surface); font-weight: 600; font-size: 0.9375rem; color: var(--color-heading); text-decoration: none; }
+  .region a :global(svg:first-child) { color: var(--color-primary-strong); }
+  .region a :global(svg:last-child) { margin-left: auto; color: var(--color-fg-muted); }
+  .region a:hover { background: #e3f3fe; color: var(--color-primary-strong); }
+  .hoods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+  .hoods h3 { font-size: 1rem; color: var(--color-heading); margin-bottom: 12px; }
+  .hoods ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 8px 14px; box-shadow: inset 0 0 0 1px var(--color-border); font-size: 0.9375rem; }
+  .county-h { margin-top: var(--space-6); font-size: 1.25rem; color: var(--color-heading); }
+  .counties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; margin-top: 20px; }
+  .counties h4 { font-family: var(--font-heading); font-size: 1rem; color: var(--color-heading); margin: 0 0 6px; }
+  .counties p { margin: 0; font-size: 0.875rem; line-height: 1.7; color: var(--color-fg-muted); }
+  @media (max-width: 1100px) { .regions { grid-template-columns: repeat(2, 1fr); } .hoods { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .regions { grid-template-columns: 1fr; } .hoods, .counties { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .counties { grid-template-columns: 1fr; } }
+</style>

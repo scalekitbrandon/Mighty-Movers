@@ -1,0 +1,122 @@
+---
+/** Blueprint S17 — 4-column dark footer. NAP reads from business.ts. */
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { business, site } from '../data/business';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const a = business.address!;
+const mapsHref = site.googleHref;
+const year = new Date().getFullYear();
+
+const quick = [
+  [
+    { label: 'About Us', href: '/about/' },
+    { label: 'Our Process', href: '/about/#process' },
+    { label: 'All Services', href: '/services/' },
+    { label: 'Service Areas', href: '/service-areas/' },
+    { label: 'Careers', href: '/careers/' },
+  ],
+  [
+    { label: 'Free Quote', href: site.quoteHref },
+    { label: 'Video Quote', href: site.videoQuoteHref },
+    { label: 'Moving Checklist', href: '/moving-checklist/' },
+    { label: 'FAQs', href: '/faqs/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
+];
+
+const creds = [
+  `USDOT #${site.credentials.usdot}`,
+  `MC #${site.credentials.mc}`,
+  'MBE Certified',
+  'Licensed, Bonded & Insured',
+];
+---
+
+<footer class="footer section-dark">
+  <div class="container grid">
+    <div class="brand">
+      <a class="logo" href="/" aria-label="Mighty Movers Logistics — home">
+        <img src="/images/logo.webp" alt="Mighty Movers Logistics" width="480" height="371" loading="lazy" />
+      </a>
+      <p>Houston moving and logistics built on a clear process — residential, commercial, estate, and long-distance moves across Texas. Systems Over Hustle™.</p>
+      <p class="h">Licensed &amp; accredited</p>
+      <ul class="creds" role="list">
+        {creds.map((c) => <li><Icon name="shield" size={15} /> {c}</li>)}
+      </ul>
+    </div>
+
+    <nav aria-label="Quick links">
+      <p class="h">Quick links</p>
+      <div class="two">
+        {quick.map((col) => (
+          <ul role="list">{col.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        ))}
+      </div>
+    </nav>
+
+    <nav aria-label="Services">
+      <p class="h">Our services</p>
+      <ul role="list">
+        {services.map((s) => <li><a href={`/services/${s.data.slug}/`}>{s.data.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="h">Get in touch</p>
+      <ul class="contact" role="list">
+        <li><Icon name="phone" size={17} /><a href={site.phone.href}>{site.phone.label}</a></li>
+        {business.email && <li><Icon name="mail" size={17} /><a href={`mailto:${business.email}`}>{business.email}</a></li>}
+        <li><Icon name="pin" size={17} /><a href={mapsHref} target="_blank" rel="noopener">{a.streetAddress}<br />{a.addressLocality}, {a.addressRegion} {a.postalCode}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <p>© {year} {business.legalName}. USDOT {site.credentials.usdot} · MC {site.credentials.mc}.</p>
+    <ul role="list">
+      <li><a href="/privacy-policy/">Privacy</a></li>
+      <li><a href="/sitemap-index.xml">Sitemap</a></li>
+    </ul>
+  </div>
+  {/* Standing rule for every site built from the starter kit — do not remove or make optional. */}
+  <p class="built-by">Website and Local SEO by <a href="https://scalekit.io" target="_blank" rel="noopener noreferrer">ScaleKit.io</a></p>
+</footer>
+
+<style>
+  .footer { padding-top: 88px; font-size: 0.9375rem; }
+  .grid { display: grid; grid-template-columns: 1.2fr 1.3fr 1fr 1.1fr; gap: 48px; padding-bottom: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo img { display: block; width: 200px; height: auto; }
+  .brand > p:not(.h) { margin: 20px 0 0; line-height: 1.65; }
+  .h { margin: 0 0 18px; font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-accent-on-dark) !important; }
+  .brand .h { margin-top: 32px; font-size: 0.75rem; color: var(--color-ink-fg-muted) !important; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  a { color: var(--color-ink-fg-muted); text-decoration: none; }
+  a:hover { color: #fff; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .creds { gap: 8px; }
+  .creds li { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: rgba(255, 255, 255, 0.05); font-size: 0.8125rem; color: #dfe5ec; }
+  .creds :global(svg) { color: var(--color-accent-on-dark); }
+  .contact { gap: 18px; }
+  .contact li { display: flex; gap: 12px; align-items: flex-start; }
+  .contact :global(svg) { color: var(--color-accent-on-dark); flex-shrink: 0; margin-top: 3px; }
+  .contact a { color: #fff; }
+  .bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px;
+    padding-block: 24px;
+    border-top: 1px solid var(--color-ink-border);
+    font-size: 0.8125rem;
+  }
+  .bottom p { margin: 0; }
+  .bottom ul { display: flex; gap: 20px; }
+  .built-by {
+    margin: 0; padding: 18px var(--gutter);
+    text-align: center; font-size: 0.8125rem;
+    background: #000; color: var(--color-ink-fg-muted) !important;
+  }
+  .built-by a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>

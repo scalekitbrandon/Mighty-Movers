@@ -1,0 +1,65 @@
+---
+/** Blueprint S7 — big display figure · eyebrow/H/paragraph · stacked buttons. */
+import Icon from './Icon.astro';
+
+interface Props {
+  figure: string;
+  figureCaption: string[];
+  eyebrow: string;
+  title: string;
+  text: string;
+  primary: { label: string; href: string };
+  phone: { label: string; href: string };
+}
+const { figure, figureCaption, eyebrow, title, text, primary, phone } = Astro.props;
+---
+
+<section class="offer section-dark">
+  <div class="container offer-inner">
+    <div class="fig" aria-hidden="true">
+      <span class="fig-main">{figure}</span>
+      <span class="fig-cap">{figureCaption.map((l) => <span>{l}</span>)}</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow-label">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btns">
+      <a class="b b1" href={primary.href}>{primary.label}</a>
+      <a class="b b2" href={phone.href}><Icon name="phone" size={18} /> {phone.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer { padding-block: 80px; }
+  .offer-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-7); }
+  .fig { display: flex; align-items: flex-end; gap: 12px; }
+  .fig-main {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--color-primary);
+  }
+  .fig-cap { display: flex; flex-direction: column; font-family: var(--font-heading); font-weight: 800; font-size: 1.125rem; line-height: 1.1; text-transform: uppercase; color: #fff; padding-bottom: 4px; }
+  h2 { font-size: clamp(1.625rem, 2.6vw, 2rem); font-weight: 800; color: #fff; }
+  .copy p:last-child { margin: 12px 0 0; font-size: 1.0625rem; max-width: 560px; }
+  .btns { display: flex; flex-direction: column; gap: 12px; min-width: 220px; }
+  .b {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 0 24px;
+    font-family: var(--font-heading); font-weight: 700; font-size: 1rem; text-decoration: none;
+  }
+  .b1 { background: var(--color-primary); color: var(--color-primary-fg); }
+  .b2 { background: rgba(255, 255, 255, 0.08); color: #fff; }
+  .b2 :global(svg) { color: var(--color-accent-on-dark); }
+  .b:hover { filter: brightness(1.1); }
+  @media (max-width: 1000px) {
+    .offer-inner { grid-template-columns: 1fr; gap: var(--space-5); }
+    .btns { flex-direction: row; flex-wrap: wrap; }
+    .b { flex: 1 1 220px; }
+  }
+</style>

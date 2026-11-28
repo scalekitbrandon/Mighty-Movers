@@ -1,0 +1,75 @@
+/* Section-level patterns shared across pages (blueprint Phase 1 motifs). */
+
+.section { padding-block: var(--space-9); position: relative; }
+.section-tight { padding-block: var(--space-8); }
+
+/* Dark textured band: faint square grid + brand glow bottom-right */
+.section-dark {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(55% 60% at 100% 100%, rgba(0, 117, 253, 0.38), transparent 70%),
+    var(--color-ink);
+  color: var(--color-ink-fg);
+}
+.section-dark p { color: var(--color-ink-fg-muted); }
+
+/* Light dotted texture */
+.section-dots {
+  background:
+    radial-gradient(circle, rgba(8, 53, 110, 0.09) 1px, transparent 1.2px) 0 0 / 24px 24px,
+    #fff;
+}
+
+.section-rule { border-top: 1px solid var(--color-border); }
+
+/* Eyebrow label: × glyph + spaced caps */
+.eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary-strong);
+}
+.eyebrow-label::before { content: '×'; font-size: 0.95rem; letter-spacing: 0; }
+.section-dark .eyebrow-label { color: var(--color-accent-on-dark); }
+
+.h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-heading);
+}
+.section-dark .h2 { color: #fff; }
+
+.lead { font-size: 1.125rem; line-height: 1.65; color: var(--color-fg-muted); }
+.section-dark .lead { color: var(--color-ink-fg-muted); }
+
+/* "LINK ›" text link */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary-strong);
+  text-decoration: none;
+}
+.text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.section-dark .text-link { color: var(--color-accent-on-dark); }
+
+@media (max-width: 900px) {
+  .section { padding-block: var(--space-7); }
+  .section-tight { padding-block: var(--space-6); }
+}
+
+/* In-page jumps (e.g. #quote) land below the sticky header, and glide when motion is OK. */
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

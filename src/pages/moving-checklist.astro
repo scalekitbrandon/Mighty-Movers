@@ -1,0 +1,129 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoCta from '../components/PhotoCta.astro';
+import { site } from '../data/business';
+
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Moving Checklist', path: '/moving-checklist/' }];
+
+const weeks: { when: string; title: string; items: string[] }[] = [
+  {
+    when: '8 weeks out',
+    title: 'Set the plan',
+    items: [
+      'Set a moving budget and a target move date (avoid month-end if your dates are flexible)',
+      'Get quotes from movers — a video quote is the fastest way to start',
+      'Start a moving folder for quotes, receipts, and lease or closing documents',
+      'Walk every room and decide what is staying behind: sell, donate, or toss',
+    ],
+  },
+  {
+    when: '6 weeks out',
+    title: 'Book and declutter',
+    items: [
+      'Book your mover and confirm the date in writing',
+      'Reserve elevators or loading docks at both buildings if you are in an apartment or condo',
+      'Schedule a donation pickup or garage sale for items you are not moving',
+      'Measure large furniture against doorways at the new place',
+    ],
+  },
+  {
+    when: '4 weeks out',
+    title: 'Start packing',
+    items: [
+      'Order packing supplies, or book packing service for the rooms you do not want to pack',
+      'Pack rooms and items you rarely use first: guest rooms, holiday decor, books',
+      'Label every box with its room and a short description',
+      'Submit a USPS change of address',
+      'If you are moving in summer, plan for heat: early start times keep crews and belongings cooler',
+    ],
+  },
+  {
+    when: '2 weeks out',
+    title: 'Handle the paperwork',
+    items: [
+      'Schedule electricity at the new home with a retail provider — most of Houston is a deregulated electricity market, so you choose your plan',
+      'Transfer or set up water, internet, and trash service',
+      'Confirm the moving day timeline and access details with your mover',
+      'Use up pantry and freezer food',
+      'Arrange child and pet care for moving day',
+    ],
+  },
+  {
+    when: 'Moving week',
+    title: 'Final prep',
+    items: [
+      'Pack a first-night box: plates, cups, a pan, coffee, toiletries, chargers, and bedding',
+      'Pack a suitcase with a week of clothes and essentials',
+      'Defrost and dry the refrigerator the day before',
+      'Drain gas and oil from mowers and power equipment; set aside paint, propane, and chemicals — they cannot go on the truck',
+      'Keep valuables, medications, and important documents with you',
+    ],
+  },
+  {
+    when: 'Moving day',
+    title: 'Go time',
+    items: [
+      'Walk the crew through the home and point out anything fragile or high-value',
+      'Do a final walkthrough of every room, closet, and cabinet before the truck leaves',
+      'At the new home, direct furniture placement room by room',
+      'Check items as they come off the truck and note anything that needs attention',
+    ],
+  },
+  {
+    when: 'After the move',
+    title: 'Settle in',
+    items: [
+      'Update your address on your Texas driver license within 30 days of moving',
+      'Update your vehicle registration with your county tax office',
+      'Unpack the essentials first: kitchen, beds, and bathrooms',
+      'If you are new to the Gulf Coast, put together a hurricane kit — the season runs June 1 through November 30',
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Houston Moving Checklist: Week by Week | Mighty Movers"
+  description="A free Houston moving checklist from 8 weeks out to after moving day: booking, packing, utilities, paperwork and moving-day prep."
+  schema={{ kind: 'page', breadcrumbs: crumbs }}
+>
+  <PageHero crumbs={crumbs} eyebrow="Free moving checklist" title="Your Houston Moving Checklist, Week by Week" intro="Everything to book, pack, and handle — starting eight weeks out — with a few things that are specific to moving in and around Houston." />
+
+  <section class="section">
+    <div class="container">
+      <ol class="timeline">
+        {weeks.map((w) => (
+          <li>
+            <p class="when">{w.when}</p>
+            <h2>{w.title}</h2>
+            <ul>{w.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <p class="print"><button type="button" onclick="window.print()">Print this checklist</button></p>
+    </div>
+  </section>
+
+  <PhotoCta
+    eyebrow="Step one, done"
+    title="Start with a free quote."
+    text="Send a video or tell us about your move, and we'll put the plan and price in writing."
+    phone={{ label: `Call ${site.phone.label}`, href: site.phone.href }}
+    secondary={{ label: 'Get a Free Quote', href: site.quoteHref }}
+    fine="Licensed · Bonded · Insured"
+  />
+</SiteLayout>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .timeline > li { position: relative; padding: 0 0 48px 40px; border-left: 3px solid var(--color-border); max-width: 820px; }
+  .timeline > li::before { content: ''; position: absolute; left: -10px; top: 2px; width: 17px; height: 17px; background: var(--color-primary); }
+  .timeline > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .when { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary-strong); }
+  h2 { margin-top: 6px; font-size: 1.625rem; color: var(--color-heading); }
+  .timeline ul { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--color-fg-muted); line-height: 1.6; }
+  .print { margin-top: var(--space-6); }
+  .print button { min-height: 48px; padding: 0 22px; border: 0; background: var(--mm-navy); color: #fff; font: 700 0.9375rem var(--font-heading); cursor: pointer; }
+  @media print { :global(header), :global(footer), :global(.mbar), .print, :global(.cta) { display: none !important; } }
+</style>

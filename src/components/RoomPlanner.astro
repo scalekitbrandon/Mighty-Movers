@@ -1,0 +1,201 @@
+---
+/** Blueprint S10 — interactive explorer, adapted as a room-by-room move planner. */
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { rooms } from '../data/rooms';
+import { site } from '../data/business';
+
+interface Props { eyebrow: string; title: string; intro: string; footer: { text: string; link: { label: string; href: string } } }
+const { eyebrow, title, intro, footer } = Astro.props;
+const initial = rooms[0].id;
+---
+
+<section class="section section-dots">
+  <div class="container">
+    <SectionHeader eyebrow={eyebrow} title={title} intro={intro} bare />
+
+    <div class="planner" data-planner>
+      <div class="stage">
+        <div class="art">
+          <svg viewBox="0 0 600 420" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="10" y1="380" x2="590" y2="380" stroke="#0075fd" stroke-width="2" opacity=".6" />
+              <!-- garage -->
+              <path d="M40 380V240h110v140" stroke="#5b6573" stroke-width="2" />
+              <path d="M58 380v-92h74v92" stroke="#5b6573" stroke-width="1.5" />
+              <path d="M58 306h74M58 324h74M58 342h74M58 360h74" stroke="#3a424d" stroke-width="1" />
+              <!-- house -->
+              <path d="M150 380V150h340v230" stroke="#8a94a3" stroke-width="2" />
+              <path d="M126 158 320 42l194 116" stroke="#7fd0ff" stroke-width="3" />
+              <path d="M150 265h340M320 150v115M300 265v115" stroke="#8a94a3" stroke-width="1.5" stroke-dasharray="6 6" />
+              <!-- attic -->
+              <path d="M206 150h228" stroke="#3a424d" stroke-width="1" />
+              <rect x="290" y="118" width="60" height="26" stroke="#5b6573" stroke-width="1.5" />
+              <!-- bed -->
+              <rect x="185" y="222" width="90" height="34" stroke="#5b6573" stroke-width="1.5" />
+              <rect x="185" y="210" width="24" height="12" stroke="#5b6573" stroke-width="1.5" />
+              <!-- desk + monitor -->
+              <path d="M360 236h100M372 236v22M448 236v22" stroke="#5b6573" stroke-width="1.5" />
+              <rect x="392" y="208" width="36" height="24" stroke="#5b6573" stroke-width="1.5" />
+              <!-- sofa + tv -->
+              <path d="M182 356v-26h96v26M174 340h8v24h112v-24h8" stroke="#5b6573" stroke-width="1.5" />
+              <rect x="204" y="284" width="52" height="30" stroke="#5b6573" stroke-width="1.5" />
+              <!-- kitchen -->
+              <path d="M312 330h168v50M312 330v50" stroke="#5b6573" stroke-width="1.5" />
+              <rect x="440" y="284" width="36" height="96" stroke="#5b6573" stroke-width="1.5" />
+              <path d="M330 296h70" stroke="#5b6573" stroke-width="1.5" />
+              <!-- storage boxes -->
+              <rect x="520" y="340" width="40" height="40" stroke="#7fd0ff" stroke-width="1.5" />
+              <rect x="560" y="350" width="30" height="30" stroke="#7fd0ff" stroke-width="1.5" />
+              <rect x="530" y="308" width="32" height="32" stroke="#7fd0ff" stroke-width="1.5" />
+            </g>
+          </svg>
+          {rooms.map((r) => (
+            <button
+              type="button"
+              class="hot"
+              style={`left:${r.x}%;top:${r.y}%`}
+              data-room={r.id}
+              aria-pressed={r.id === initial ? 'true' : 'false'}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <Icon name={r.icon} size={18} />
+            </button>
+          ))}
+        </div>
+
+        <div class="chips" role="tablist" aria-label="Rooms">
+          {rooms.map((r) => (
+            <button
+              type="button"
+              role="tab"
+              class="chip"
+              id={`tab-${r.id}`}
+              aria-controls={`panel-${r.id}`}
+              aria-selected={r.id === initial ? 'true' : 'false'}
+              tabindex={r.id === initial ? 0 : -1}
+              data-room={r.id}
+            >{r.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="detail">
+        {rooms.map((r) => (
+          <div class="panel" role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} hidden={r.id !== initial}>
+            <div class="p-head">
+              <span class="p-ico"><Icon name={r.icon} size={24} /></span>
+              <h3>{r.label}</h3>
+            </div>
+            <p class="p-intro">{r.intro}</p>
+            <p class="p-label">Prep checklist</p>
+            <ul class="p-list">
+              {r.checklist.map((c) => <li>{c}</li>)}
+            </ul>
+            <div class="p-actions">
+              <a class="p-btn" href={r.service.href}>{r.service.label} <Icon name="chevronRight" size={16} /></a>
+              <a class="p-phone" href={site.phone.href}><Icon name="phone" size={16} /> {site.phone.label}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <p class="foot">{footer.text} <a class="text-link" href={footer.link.href}>{footer.link.label} ›</a></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-planner]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const hots = Array.from(root.querySelectorAll<HTMLButtonElement>('.hot'));
+    const select = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.room === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      hots.forEach((h) => h.setAttribute('aria-pressed', String(h.dataset.room === id)));
+      root.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((p) => (p.hidden = p.id !== `panel-${id}`));
+    };
+    [...tabs, ...hots].forEach((b) => b.addEventListener('click', () => select(b.dataset.room!)));
+    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
+      const ev = e as KeyboardEvent;
+      const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const step = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      ev.preventDefault();
+      select(tabs[(i + step + tabs.length) % tabs.length].dataset.room!, true);
+    });
+  });
+</script>
+
+<style>
+  .planner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: stretch; }
+  .stage { background: var(--color-ink-2); padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .art { position: relative; }
+  .art svg { width: 100%; height: auto; }
+  .hot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 0;
+    background: #2a313b;
+    color: var(--color-accent-on-dark);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(42, 49, 59, 0.5);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .hot:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .hot[aria-pressed='true'] { background: var(--color-primary); color: var(--color-ink); box-shadow: 0 0 0 6px rgba(16, 164, 252, 0.28); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 0;
+    background: #222932;
+    color: #c9d1db;
+    font: 700 0.6875rem/1 var(--font-body);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .chip:hover { background: #2c3440; color: #fff; }
+  .chip[aria-selected='true'] { background: var(--color-primary); color: var(--color-ink); }
+
+  .detail { background: #fff; box-shadow: inset 0 0 0 1px var(--color-border); padding: 40px 32px 32px; display: flex; }
+  .panel { display: flex; flex-direction: column; width: 100%; }
+  .panel[hidden] { display: none; }
+  .p-head { display: flex; align-items: center; gap: 16px; }
+  .p-ico { display: grid; place-items: center; width: 52px; height: 52px; background: var(--mm-navy); color: #fff; flex-shrink: 0; }
+  h3 { font-size: 1.625rem; font-weight: 800; color: var(--color-heading); }
+  .p-intro { margin: 22px 0 0; font-size: 1.0625rem; line-height: 1.65; color: var(--color-fg-muted); padding-bottom: 22px; border-bottom: 1px solid var(--color-border); }
+  .p-label { margin: 22px 0 12px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary-strong); }
+  .p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
+  .p-list li { position: relative; padding-left: 20px; font-size: 0.9375rem; }
+  .p-list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; background: var(--color-primary); }
+  .p-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+  .p-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 50px; padding: 0 22px;
+    background: var(--mm-navy); color: #fff;
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; text-decoration: none;
+  }
+  .p-btn:hover { background: var(--color-primary-strong); }
+  .p-phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9375rem; color: var(--color-primary-strong); text-decoration: none; }
+  .foot { margin: 28px 0 0; text-align: center; font-size: 0.9375rem; color: var(--color-fg-muted); }
+  .foot .text-link { margin-left: 6px; }
+
+  @media (max-width: 960px) {
+    .planner { grid-template-columns: 1fr; }
+    .detail { padding: 28px 22px; }
+  }
+  @media (max-width: 520px) {
+    .hot { width: 32px; height: 32px; }
+    .hot :global(svg) { width: 14px; height: 14px; }
+  }
+</style>
