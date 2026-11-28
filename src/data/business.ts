@@ -140,7 +140,7 @@ export const business: Business = {
   description:
     'Houston moving and logistics company — residential, commercial, private estate, and long-distance moves within Texas, plus packing, storage, loading and delivery.',
   telephone: '+1-346-422-8091',
-  email: 'deshaun@mmrelocations.net',
+  email: 'deshaun@mightymoverslogistics.com',
   logo: '/images/logo.png',
   image: [],
   address: {
