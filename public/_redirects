@@ -1,2 +1,31 @@
+# Old WordPress addresses -> new pages (301 = permanent)
 /sitemap_index.xml /sitemap-index.xml 301
 /sitemap.xml /sitemap-index.xml 301
+/post-sitemap.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-index.xml 301
+/category-sitemap.xml /sitemap-index.xml 301
+
+/about-us/ /about/ 301
+/contact-us/ /contact/ 301
+/booking/ /free-quote/ 301
+/careers-opportunities/ /careers/ 301
+/movers/ /careers/ 301
+/drivers/ /careers/ 301
+/owner-operators/ /careers/ 301
+/dispatcher-and-scheduling-coordinator/ /careers/ 301
+/logistics-solutions/ /services/logistics-delivery/ 301
+
+# Old blog -> closest new page
+/new-blog/ /moving-checklist/ 301
+/category/uncategorized/ /moving-checklist/ 301
+/the-master-2026-moving-checklist-your-month-by-month-guide-to-a-stress-free-houston-relocation-planning-a-move-in-houston-in-2026/ /moving-checklist/ 301
+/7-mistakes-youre-making-with-your-moving-checklist-in-2026-and-how-to-fix-them/ /moving-checklist/ 301
+/how-to-choose-a-reliable-moving-company-in-houston/ /about/ 301
+/why-all-systems-over-hustle-will-change-the-way-you-move-in-2026/ /about/ 301
+/how-to-choose-the-best-commercial-moving-company-systems-selling-vs-the-hustle-model/ /services/commercial-moving/ 301
+/5-steps-to-simplify-logistics-services-in-texas-for-growing-businesses/ /services/logistics-delivery/ 301
+
+# WordPress system addresses
+/wp-admin/* / 301
+/wp-login.php / 301
+/feed/ / 301

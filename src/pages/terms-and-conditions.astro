@@ -1,0 +1,77 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { business, site } from '../data/business';
+
+// Carried over word for word from the client's WordPress site (/terms-and-conditions/,
+// last updated July 3, 2026). Only change: contact email updated to the current one.
+// Same URL as the old site, so no redirect is needed. Edit only with the client's approval.
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Terms & Conditions', path: '/terms-and-conditions/' }];
+
+const sections: { h: string; p?: string[]; ul?: string[]; sub?: { h: string; p?: string[]; ul?: string[] }[] }[] = [
+  { h: '1. Acceptance of Terms', p: ['By booking services or using our website, you agree to be bound by these Terms and Conditions.'] },
+  { h: '2. Services Description', p: ['Services may include:'], ul: ['Residential Moving', 'Commercial Moving', 'Long-Distance Moving', 'Freight Services', 'Specialty Logistics', 'Packing & Unpacking', 'Labor-Only Services'] },
+  { h: '3. Booking and Contract Formation', ul: ['Estimates are generally non-binding unless stated otherwise.', 'Jobs are not confirmed until written confirmation is issued.', 'Customers must review all service documents for accuracy.'] },
+  {
+    h: '4. Pricing and Payment Terms',
+    sub: [
+      { h: 'Pricing Models', p: ['Pricing may be:'], ul: ['Hourly', 'Flat Rate', 'Weight-Based', 'Volume-Based', 'Per Item'] },
+      { h: 'Payment Methods', p: ['We accept:'], ul: ['Cash', 'Credit Cards', 'Debit Cards', 'Certified Funds'] },
+      { h: 'Payment Due', ul: ['Local Moves: Due upon completion.', 'Long-Distance Moves: As specified in service documents.'] },
+    ],
+  },
+  { h: '5. Cancellation & Rescheduling Policy', ul: ['48-hour advance notice is required.', 'Deposits may be forfeited for late cancellations.', 'Waiting time charges may apply.', 'Company may reschedule due to circumstances beyond its control.'] },
+  { h: '6. Customer Responsibilities', p: ['Customers are responsible for:'], ul: ['Providing accurate information', 'Arranging parking and access', 'Proper packing (unless purchased)', 'Preparing appliances and electronics', 'Maintaining safe work conditions', 'Being present during pickup and delivery'] },
+  { h: '7. Company Responsibilities', p: ['The Company will:'], ul: ['Exercise reasonable care', 'Provide professional crews and equipment', 'Communicate scheduling updates', 'Maintain safe operations'] },
+  { h: '8. Liability & Insurance', ul: ['Company is bonded and insured.', 'Additional valuation coverage may be available.', 'Standard liability may be limited to $0.60 per pound per article unless otherwise agreed.'] },
+  { h: '9. Damages & Claims Procedure', p: ['Customers should:'], ul: ['Inspect items upon delivery', 'Report damage promptly', 'Submit written claims within 90 days', 'Provide supporting documentation'] },
+  { h: '10. Prohibited Items', p: ['The Company may refuse transportation of:'], ul: ['Hazardous Materials', 'Explosives', 'Illegal Items', 'Live Animals', 'Perishable Goods', 'Cash', 'Jewelry', 'Firearms', 'Valuable Documents'] },
+  { h: '11. Property Damage', p: ['Claims for property damage should be reported immediately.'] },
+  { h: '12. Force Majeure', p: ['The Company is not liable for delays caused by events beyond its reasonable control.'] },
+  { h: '13. Intellectual Property', p: ['All company trademarks, logos, and content remain the property of Mighty Movers Logistics LLC.'] },
+  { h: '14. Limitation of Liability', p: ['The Company shall not be liable for indirect, incidental, special, or consequential damages.'] },
+  { h: '15. Indemnification', p: ['Customers agree to indemnify and hold harmless the Company from claims arising from customer actions or violations of these Terms.'] },
+  { h: '16. Governing Law', p: ['These Terms are governed by the laws of the State of Texas.'] },
+  { h: '17. Dispute Resolution', p: ['Disputes may be resolved through:'], ul: ['Good-Faith Negotiation', 'Binding Arbitration (where applicable)', 'Small Claims Court'] },
+  { h: '18. Entire Agreement', p: ['These Terms and Service Documents constitute the entire agreement between the parties.'] },
+  { h: '19. Severability', p: ['If any provision is found unenforceable, the remaining provisions shall remain in effect.'] },
+];
+---
+
+<SiteLayout
+  title="Terms & Conditions | Mighty Movers Logistics"
+  description="Terms and conditions for moving and logistics services from Mighty Movers Logistics LLC in Houston, TX: booking, payment, cancellations, liability, claims."
+  schema={{ kind: 'page', breadcrumbs: crumbs }}
+>
+  <PageHero crumbs={crumbs} title="Terms & Conditions" intro="Last updated July 3, 2026." noCtas />
+  <section class="section">
+    <div class="container prose">
+      {sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p?.map((t) => <p>{t}</p>)}
+          {s.ul && <ul>{s.ul.map((t) => <li>{t}</li>)}</ul>}
+          {s.sub?.map((x) => (
+            <>
+              <h3>{x.h}</h3>
+              {x.p?.map((t) => <p>{t}</p>)}
+              {x.ul && <ul>{x.ul.map((t) => <li>{t}</li>)}</ul>}
+            </>
+          ))}
+        </>
+      ))}
+      <h2>20. Contact Information</h2>
+      <p>{business.legalName}<br />10303 Northwest Fwy Suite 536<br />Houston, Texas 77092<br />Email: <a href={`mailto:${business.email}`}>{business.email}</a><br />Phone: <a href={site.phone.href}>{site.phone.label}</a><br />Phone: <a href="tel:+17135329251">(713) 532-9251</a></p>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .prose { max-width: calc(760px + var(--gutter) * 2); }
+  .prose h2 { margin: 36px 0 10px; font-size: 1.375rem; color: var(--color-heading); }
+  .prose h2:first-child { margin-top: 0; }
+  .prose h3 { margin: 20px 0 6px; font-size: 1.0625rem; color: var(--color-heading); }
+  .prose p { margin: 0 0 8px; line-height: 1.75; color: var(--color-fg-muted); }
+  .prose ul { margin: 0 0 8px; padding-left: 22px; color: var(--color-fg-muted); line-height: 1.75; }
+  .prose a { color: var(--color-primary-strong); }
+</style>
