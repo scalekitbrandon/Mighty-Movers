@@ -51,7 +51,7 @@ export const nav: NavItem[] = [
     children: [
       { label: 'About Us', href: '/about/' },
       { label: 'Our Process', href: '/about/#process' },
-      { label: 'Careers', href: '/careers/' },
+      { label: 'Career Opportunities', href: '/careers/' },
       { label: 'Contact', href: '/contact/' },
     ],
   },
