@@ -2,12 +2,78 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import Icon from '../components/Icon.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { business, site } from '../data/business';
 
 // CLIENT TO REVIEW: open roles, pay, and how to apply.
-const crumbs = [{ label: 'Home', path: '/' }, { label: 'Careers', path: '/careers/' }];
-const traits = ['Reliable and on time', 'Careful with other people\'s belongings', 'Comfortable with physical work in Houston heat', 'Wants to work on a team with a clear process'];
+const crumbs = [{ label: 'Home', path: '/' }, { label: 'Career Opportunities', path: '/careers/' }];
+// Mover + Driver duties and the shared expectations come from the client's old WordPress job pages.
+// Packer, Assembly, Owner/Operator: duties only, no pay/licensing claims. CLIENT TO REVIEW.
+const roles: { icon: IconName; t: string; d: string; duties: string[] }[] = [
+  {
+    icon: 'box', t: 'Packer',
+    d: 'Packers prepare belongings so they travel safely and are easy to unpack at the new place.',
+    duties: [
+      'Wrap and pack dishes, glassware, artwork, electronics, and other household or office items',
+      'Use the right boxes, padding, and materials for each type of item',
+      'Label boxes clearly by room and contents',
+      'Unpack and place items at delivery when that is part of the job',
+      'Report damaged or missing items to the team lead right away',
+    ],
+  },
+  {
+    icon: 'dolly', t: 'Mover',
+    d: 'Moving crew work combines physical tasks, teamwork, customer communication, and careful handling.',
+    duties: [
+      'Carry, load, unload, wrap, and place household or office items, depending on the job scope',
+      'Follow the job instructions and the team lead’s directions',
+      'Use the handling and protection methods approved for the assignment',
+      'Keep walkways and work areas clear and follow safety instructions',
+      'Report damage, injuries, access issues, or missing information promptly and accurately',
+    ],
+  },
+  {
+    icon: 'truck', t: 'Driver',
+    d: 'Drivers are responsible for safe vehicle operation and getting each load where it needs to go.',
+    duties: [
+      'Operate the moving truck safely and follow company vehicle procedures',
+      'Complete pre-trip and post-trip inspections',
+      'Plan routes, secure loads, and keep job documentation accurate',
+      'Stay in contact with dispatch about timing and changes',
+      'Help the crew load and unload as needed',
+    ],
+  },
+  {
+    icon: 'layers', t: 'Assembly',
+    d: 'Assembly techs take furniture apart for the move and put it back together at the new place.',
+    duties: [
+      'Disassemble beds, tables, desks, shelving, and office furniture before loading',
+      'Bag and label hardware so every piece stays with its furniture',
+      'Reassemble furniture correctly and check that it is stable and level',
+      'Assemble new furniture for customers when requested',
+      'Use hand and power tools carefully to protect furniture and floors',
+    ],
+  },
+  {
+    icon: 'route', t: 'Owner/Operator',
+    d: 'Owner/operators run their own truck and partner with our team on moving and logistics jobs.',
+    duties: [
+      'Provide and maintain your own truck',
+      'Complete assigned moving, delivery, and logistics jobs on schedule',
+      'Follow job instructions, safety requirements, and applicable law',
+      'Keep dispatch updated on timing, issues, and job documentation',
+      'Treat customers and their property with the same care as our crews',
+    ],
+  },
+];
+const expectations = [
+  ['Punctuality', 'Arrive ready for the job and report anything that may affect attendance.'],
+  ['Careful handling', 'Use the approved handling approach for furniture, boxes, and customer property.'],
+  ['Safe work practices', 'Follow safety instructions and ask for guidance when something is unclear.'],
+  ['Truthful communication', 'Report what happened accurately, including mistakes, damage, and delays.'],
+  ['Teamwork', 'Coordinate with coworkers and follow the agreed plan for the job.'],
+  ['Respect', 'Treat customers, coworkers, and their property with courtesy, however hard the job.'],
+];
 ---
 
 <SiteLayout
@@ -15,16 +81,35 @@ const traits = ['Reliable and on time', 'Careful with other people\'s belongings
   description="Join the Mighty Movers Logistics crew in Houston. We're looking for reliable, careful movers who want to work on a clear, organized team."
   schema={{ kind: 'page', breadcrumbs: crumbs }}
 >
-  <PageHero crumbs={crumbs} eyebrow="Careers" title="Join the Mighty Movers Crew" intro="We run every job on a plan, and we're looking for people who take pride in doing the work right." noCtas />
+  <PageHero crumbs={crumbs} eyebrow="Career Opportunities" title="Join the Mighty Movers Crew" intro="We run every job on a plan, and we're looking for people who take pride in doing the work right." noCtas />
   <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Open positions" title="Positions we're hiring for" intro="Pick the role that fits you. Pay, schedule, and any license or equipment requirements are covered when you apply." bare />
+      <div class="roles">
+        {roles.map((r) => (
+          <article class="role" id={r.t.toLowerCase().replace(/[^a-z]+/g, '-')}>
+            <div class="role-head">
+              <span class="ico" aria-hidden="true"><Icon name={r.icon} size={22} /></span>
+              <h3>{r.t}</h3>
+            </div>
+            <p>{r.d}</p>
+            <h4>What you'll do</h4>
+            <ul role="list">{r.duties.map((x) => <li><Icon name="check" size={16} /> {x}</li>)}</ul>
+            <a class="apply" href={`mailto:${business.email}?subject=${encodeURIComponent(`Job application: ${r.t}`)}`}>Apply for {r.t} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
     <div class="container split">
       <div>
-        <SectionHeader eyebrow="Who we're looking for" title="What makes a great Mighty Mover" bare />
-        <ul class="list" role="list">{traits.map((t) => <li><Icon name="check" size={18} /> {t}</li>)}</ul>
+        <SectionHeader eyebrow="Every role" title="What we expect from every team member" bare />
+        <ul class="list" role="list">{expectations.map(([h, d]) => <li><Icon name="check" size={18} /> <span><strong>{h}.</strong> {d}</span></li>)}</ul>
       </div>
       <aside class="card">
         <h2 class="h">How to apply</h2>
-        <p>Email your name, phone number, and a little about your experience to:</p>
+        <p>Email your name, phone number, the position you want, and a little about your experience to:</p>
         <a class="big" href={`mailto:${business.email}?subject=Job%20application`}>{business.email}</a>
         <p>Or call us at <a href={site.phone.href}>{site.phone.label}</a>.</p>
       </aside>
@@ -33,6 +118,18 @@ const traits = ['Reliable and on time', 'Careful with other people\'s belongings
 </SiteLayout>
 
 <style>
+  .alt { padding-top: 0; }
+  .roles { margin-top: var(--space-6); display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .role { display: flex; flex-direction: column; padding: 28px 26px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .role-head { display: flex; align-items: center; gap: 14px; }
+  .role .ico { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; background: var(--mm-navy); color: #fff; }
+  .role h3 { margin: 0; font-size: 1.375rem; color: var(--color-heading); }
+  .role > p { margin: 14px 0 0; line-height: 1.6; color: var(--color-fg-muted); }
+  .role h4 { margin: 18px 0 8px; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-heading); }
+  .role ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; flex: 1; }
+  .role li { display: flex; gap: 10px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-fg-muted); }
+  .role li :global(svg) { flex-shrink: 0; margin-top: 3px; color: var(--color-primary-strong); }
+  .apply { font-weight: 700; color: var(--color-primary-strong); }
   .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-7); align-items: start; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 1.0625rem; }
   .list li { display: flex; gap: 12px; }
