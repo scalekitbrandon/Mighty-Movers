@@ -3,11 +3,11 @@
  * Lead form for /free-quote/, /video-quote/ and /contact/.
  * kind="quote": move details → /thank-you/. kind="video": same details, then we
  * follow up with where to send the walkthrough video → /thank-you/?type=video.
- * Live mode posts JSON to LEAD_WEBHOOK (src/scripts/lead.ts). Preview mode
+ * Live mode posts JSON to every LEAD_ENDPOINTS URL (src/scripts/lead.ts). Preview mode
  * (FORMS_LIVE = false) shows a notice instead and sends nothing.
  */
 import Icon from './Icon.astro';
-import { FORMS_LIVE, LEAD_WEBHOOK, site } from '../data/business';
+import { FORMS_LIVE, LEAD_ENDPOINTS, site } from '../data/business';
 
 interface Props {
   kind?: 'quote' | 'video';
@@ -40,7 +40,7 @@ const submitLabel = kind === 'video' ? 'Start My Video Quote' : 'Get My Free Quo
   action={success}
   data-demo={FORMS_LIVE ? undefined : ''}
   data-lead={FORMS_LIVE ? '' : undefined}
-  data-endpoint={LEAD_WEBHOOK}
+  data-endpoints={LEAD_ENDPOINTS.join(' ')}
   data-success={success}
   data-form-name={kind === 'video' ? 'Video quote' : 'Quote form'}
 >

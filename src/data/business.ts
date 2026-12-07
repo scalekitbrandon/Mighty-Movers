@@ -224,3 +224,10 @@ export const site = {
  */
 export const FORMS_LIVE = true;
 export const LEAD_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/iPx4cjPAZB2Z4SBqET1X/webhook-trigger/FdYOvskzbuB6u4jFJjjH';
+/**
+ * Client's Base44 CRM: public URL of its receiveWebsiteLead backend function.
+ * Empty = not connected yet (leads go to GHL only). Paste the URL to send every lead to both.
+ */
+export const BASE44_LEAD_URL = '';
+/** Every endpoint a lead is sent to. The form succeeds if at least one accepts it. */
+export const LEAD_ENDPOINTS = [LEAD_WEBHOOK, BASE44_LEAD_URL].filter(Boolean);

@@ -1,5 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
+import Attribution from '../components/Attribution.astro';
 import SchemaGraph from '../components/SchemaGraph.astro';
 import type { PageSchema } from '../lib/schema';
 import '@fontsource-variable/archivo';
@@ -36,6 +37,7 @@ const resolvedOgImage = ogImage ? new URL(ogImage, Astro.site).toString() : unde
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Analytics id="G-GLW3VF599K" />
+    <Attribution />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />

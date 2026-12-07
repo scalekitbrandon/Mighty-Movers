@@ -1,0 +1,28 @@
+---
+/**
+ * Remembers where a visitor came from so it can be attached to their lead (src/scripts/lead.ts)
+ * and saved in the CRM. Stores two snapshots in localStorage under "mm_attr":
+ *   first — the visit that first brought them to the site (kept for 90 days)
+ *   last  — the most recent visit that arrived from somewhere (ad, search, social, referral)
+ * Nothing is sent anywhere from here; it only rides along when a form is submitted.
+ */
+---
+
+<script is:inline>
+  (function () {
+    try {
+      var KEY = 'mm_attr', MAX_AGE = 90 * 864e5, now = Date.now();
+      var q = new URLSearchParams(location.search);
+      var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id'];
+      var ref = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : '';
+      var touch = { at: new Date(now).toISOString(), landing_page: location.origin + location.pathname, referrer: ref };
+      var tagged = false;
+      keys.forEach(function (k) { var v = q.get(k); if (v) { touch[k] = v.slice(0, 200); tagged = true; } });
+      var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && saved.first && now - Date.parse(saved.first.at) > MAX_AGE) saved = null;
+      if (!saved) saved = { first: touch, last: touch };
+      else if (tagged || ref) saved.last = touch;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+    } catch (e) {}
+  })();
+</script>
