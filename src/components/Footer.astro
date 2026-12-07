@@ -2,6 +2,7 @@
 /** Blueprint S17 — 4-column dark footer. NAP reads from business.ts. */
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
 import { business, site } from '../data/business';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -70,6 +71,8 @@ const creds = [
         {business.email && <li><Icon name="mail" size={17} /><a href={`mailto:${business.email}`}>{business.email}</a></li>}
         <li><Icon name="pin" size={17} /><a href={mapsHref} target="_blank" rel="noopener">{a.streetAddress}<br />{a.addressLocality}, {a.addressRegion} {a.postalCode}</a></li>
       </ul>
+      <p class="h follow">Follow us</p>
+      <SocialLinks />
     </div>
   </div>
 
@@ -104,6 +107,7 @@ const creds = [
   .contact li { display: flex; gap: 12px; align-items: flex-start; }
   .contact :global(svg) { color: var(--color-accent-on-dark); flex-shrink: 0; margin-top: 3px; }
   .contact a { color: #fff; }
+  .follow { margin-top: 32px; }
   .bottom {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px;
     padding-block: 24px;

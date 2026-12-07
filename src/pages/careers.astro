@@ -84,7 +84,7 @@ const expectations = [
   <PageHero crumbs={crumbs} eyebrow="Career Opportunities" title="Join the Mighty Movers Crew" intro="We run every job on a plan, and we're looking for people who take pride in doing the work right." noCtas />
   <section class="section">
     <div class="container">
-      <SectionHeader eyebrow="Open positions" title="Positions we're hiring for" intro="Pick the role that fits you. Pay, schedule, and any license or equipment requirements are covered when you apply." bare />
+      <SectionHeader eyebrow="Open positions" title="Positions we're hiring for" intro="Find the role that fits you, then email us and we'll send you an application." bare />
       <div class="roles">
         {roles.map((r) => (
           <article class="role" id={r.t.toLowerCase().replace(/[^a-z]+/g, '-')}>
@@ -109,7 +109,7 @@ const expectations = [
       </div>
       <aside class="card">
         <h2 class="h">How to apply</h2>
-        <p>Email your name, phone number, the position you want, and a little about your experience to:</p>
+        <p>Email your name, phone number, and the position you're interested in, and we'll send you an application:</p>
         <a class="big" href={`mailto:${business.email}?subject=Job%20application`}>{business.email}</a>
         <p>Or call us at <a href={site.phone.href}>{site.phone.label}</a>.</p>
       </aside>

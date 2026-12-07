@@ -133,6 +133,16 @@ export interface Business {
   aggregateRating?: { ratingValue: number; reviewCount: number; source?: string };
 }
 
+/** Client's social profiles (supplied 2026-12-07). TikTok/YouTube need the @handle form; LinkedIn is the company page. */
+const socials = [
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/mightymoverslogistics' },
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/mightymoverslogistics/' },
+  { key: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@mightymoverslogistics' },
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/mighty-movers-logistics-llc' },
+  { key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@mightymoverslogistics' },
+  { key: 'pinterest', label: 'Pinterest', href: 'https://www.pinterest.com/mightymoverslogistics/' },
+];
+
 export const business: Business = {
   type: 'MovingCompany',
   name: 'Mighty Movers Logistics',
@@ -158,7 +168,7 @@ export const business: Business = {
     'Pearland', 'Humble', 'Kingwood', 'Atascocita', 'Bellaire', 'West University Place', 'Missouri City',
     'Pasadena', 'Conroe', 'Richmond', 'Fulshear', 'Cinco Ranch',
   ].map((name) => ({ name, containedIn: 'TX' })),
-  sameAs: ['https://www.google.com/maps?cid=2935599341693423202'],
+  sameAs: ['https://www.google.com/maps?cid=2935599341693423202', ...socials.map((x) => x.href)],
   contactPoints: [
     { telephone: '+1-346-422-8091', contactType: 'customer service', areaServed: ['US-TX'] },
   ],
@@ -198,6 +208,7 @@ export const site = {
   quoteHref: '/free-quote/',
   videoQuoteHref: '/video-quote/',
   credentials: { usdot: '4213478', mc: '1805535' },
+  socials,
   rating: { value: '4.9', count: 33, source: 'Meritly', award: 'Top-Rated Moving Company 2026' },
   /**
    * Google Business Profile rating, shown in the hero badge. Leave null until confirmed
