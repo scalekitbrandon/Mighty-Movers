@@ -25,7 +25,7 @@ export const faqs: Faq[] = [
   {
     question: 'What areas do you serve?',
     answer:
-      'We are based on the Northwest Freeway in Houston and serve the whole Greater Houston area — including Cypress, Katy, Spring, The Woodlands, Sugar Land, Pearland, and Kingwood — plus long-distance moves anywhere in Texas.',
+      'We are based on the Northwest Freeway in Houston and serve the whole Greater Houston area — including Cypress, Katy, Spring, The Woodlands, Sugar Land, Pearland, and Kingwood — plus long-distance moves across Texas and out of state.',
   },
   {
     question: 'Do you offer packing services?',

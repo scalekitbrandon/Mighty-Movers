@@ -148,7 +148,7 @@ export const business: Business = {
   name: 'Mighty Movers Logistics',
   legalName: 'Mighty Movers Logistics LLC',
   description:
-    'Houston moving and logistics company — residential, commercial, private estate, and long-distance moves within Texas, plus packing, storage, loading and delivery.',
+    'Houston moving and logistics company — residential, commercial, private estate, and long-distance moves across Texas and out of state, plus packing, storage, loading and delivery.',
   telephone: '+1-346-422-8091',
   email: 'deshaun@mightymoverslogistics.com',
   logo: '/images/logo.png',
